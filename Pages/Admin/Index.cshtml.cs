@@ -13,13 +13,28 @@ public class IndexModel : PageModel
     private readonly AppDbContext _db;
     public IndexModel(AppDbContext db) => _db = db;
 
-    public List<FridgeListing> Listings { get; set; } = new();
-    public int TotalBids { get; set; }
+    public List<FridgeListing> Listings      { get; set; } = new();
+    public int                 TotalBids     { get; set; }
+    public decimal             TotalRevenue  { get; set; }
+    public int                 TotalUsers    { get; set; }
+
+    // สำหรับ chart: สถานะ
+    public int CntActive  { get; set; }
+    public int CntEnding  { get; set; }
+    public int CntSoon    { get; set; }
+    public int CntEnded   { get; set; }
 
     public async Task OnGetAsync()
     {
-        Listings  = await _db.FridgeListings.OrderByDescending(f => f.CreatedAt).ToListAsync();
-        TotalBids = await _db.BidRecords.CountAsync();
+        Listings     = await _db.FridgeListings.OrderByDescending(f => f.CreatedAt).ToListAsync();
+        TotalBids    = await _db.BidRecords.CountAsync();
+        TotalRevenue = Listings.Where(l => l.Status == "ended").Sum(l => l.CurrentPrice);
+        TotalUsers   = await _db.Users.CountAsync();
+
+        CntActive  = Listings.Count(x => x.Status == "active");
+        CntEnding  = Listings.Count(x => x.Status == "ending");
+        CntSoon    = Listings.Count(x => x.Status == "soon");
+        CntEnded   = Listings.Count(x => x.Status == "ended");
     }
 
     public async Task<IActionResult> OnPostDeleteAsync(int id)

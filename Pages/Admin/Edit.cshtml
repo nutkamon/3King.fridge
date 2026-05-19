@@ -10,7 +10,7 @@
 </div>
 
 <div class="admin-form-card">
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         @Html.AntiForgeryToken()
         <input type="hidden" asp-for="Item.Id" />
         <input type="hidden" asp-for="Item.CreatedAt" />

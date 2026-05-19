@@ -1210,3 +1210,89 @@ div.dataTables_wrapper div.dataTables_info {
   box-shadow: var(--shadow-sm);
 }
 .text-sea-dark { color: var(--sea-800) !important; }
+
+/* ── Admin Chart Cards ──────────────────────────────────────── */
+.admin-chart-card {
+  background: var(--white);
+  border: 1px solid var(--sea-100);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+.admin-chart-title {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 600;
+  color: var(--sea-800);
+  font-size: .95rem;
+  margin-bottom: .75rem;
+}
+
+/* ── Profile Page ────────────────────────────────────────────── */
+.profile-card {
+  background: var(--white);
+  border: 1px solid var(--sea-100);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.profile-avatar {
+  font-size: 5rem;
+  color: var(--sea-400);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.profile-name {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--sea-900);
+}
+.profile-email, .profile-joined { font-size: .9rem; }
+.profile-stat-num {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sea-800);
+  line-height: 1.1;
+}
+.profile-stat-label {
+  font-size: .78rem;
+  color: var(--sea-500);
+}
+
+/* ── Bid History List ────────────────────────────────────────── */
+.bid-history-list { display: flex; flex-direction: column; gap: .75rem; }
+.bid-history-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--sea-100);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.bid-history-row:hover { box-shadow: var(--shadow-md); }
+.bid-history-row.bid-won    { border-left: 4px solid #198754; }
+.bid-history-row.bid-leading { border-left: 4px solid #0d6efd; }
+.bid-history-img img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--sea-100);
+}
+.bid-history-name {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 500;
+  color: var(--sea-800);
+  text-decoration: none;
+  font-size: .95rem;
+  display: block;
+}
+.bid-history-name:hover { color: var(--sea-500); }
+.bid-history-meta { margin-top: .25rem; }
+.bid-history-amount { min-width: 90px; }

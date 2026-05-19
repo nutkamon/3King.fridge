@@ -44,8 +44,30 @@
                   placeholder="รายละเอียดสภาพ ประวัติ หรือข้อมูลเพิ่มเติม"></textarea>
     </div>
     <div class="col-12">
-        <label class="form-label fw-semibold">URL รูปภาพ</label>
-        <input asp-for="ImageUrl" class="form-control" placeholder="/images/fridges/fridge_01.jpg" />
+        <label class="form-label fw-semibold">รูปภาพ</label>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <label class="form-label text-muted small">
+                    <i class="fa-solid fa-upload me-1"></i>อัปโหลดไฟล์รูป (jpg, png, webp)
+                </label>
+                <input type="file" name="ImageFile" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label text-muted small">
+                    <i class="fa-solid fa-link me-1"></i>หรือใส่ URL รูปภาพ
+                </label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="/images/fridges/fridge_01.jpg" />
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="mt-2">
+                <img src="@Model.ImageUrl" alt="preview"
+                     style="max-height:120px;border-radius:8px;border:1px solid #dee2e6;"
+                     onerror="this.style.display='none'" />
+                <small class="text-muted d-block mt-1">รูปปัจจุบัน</small>
+            </div>
+        }
     </div>
 
     <div class="col-12"><hr class="my-1" /><strong class="text-sea-dark">ขนาด (ไม่บังคับ)</strong></div>

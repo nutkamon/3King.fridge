@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -8,8 +9,14 @@ namespace _3King.fridge.Pages.Auction;
 
 public class DetailModel : PageModel
 {
-    private readonly AppDbContext _db;
-    public DetailModel(AppDbContext db) => _db = db;
+    private readonly AppDbContext          _db;
+    private readonly UserManager<AppUser>  _userManager;
+
+    public DetailModel(AppDbContext db, UserManager<AppUser> userManager)
+    {
+        _db          = db;
+        _userManager = userManager;
+    }
 
     public FridgeListing?  Listing  { get; set; }
     public List<BidRecord> BidHistory { get; set; } = new();
@@ -35,6 +42,10 @@ public class DetailModel : PageModel
 
     public async Task<IActionResult> OnPostBidAsync(int id, decimal amount)
     {
+        // ต้องเข้าสู่ระบบก่อนบิด
+        if (!User.Identity!.IsAuthenticated)
+            return RedirectToPage("/Login", new { returnUrl = $"/Auction/{id}" });
+
         var listing = await _db.FridgeListings.FindAsync(id);
         if (listing is null) return NotFound();
 
@@ -51,6 +62,9 @@ public class DetailModel : PageModel
             return RedirectToPage(new { id });
         }
 
+        var currentUser = await _userManager.GetUserAsync(User);
+        var bidderName  = currentUser?.DisplayName ?? User.Identity?.Name ?? "ผู้ใช้ไม่ระบุชื่อ";
+
         // อัปเดตราคาปัจจุบัน
         listing.CurrentPrice = amount;
         listing.BidCount++;
@@ -65,7 +79,8 @@ public class DetailModel : PageModel
         _db.BidRecords.Add(new BidRecord
         {
             ListingId  = id,
-            BidderName = "ผู้ใช้ทั่วไป",   // จะแทนด้วย user จริงเมื่อมี auth
+            BidderName = bidderName,
+            UserId     = currentUser?.Id,
             Amount     = amount,
             PlacedAt   = DateTime.Now,
             IsWinning  = true
@@ -78,6 +93,10 @@ public class DetailModel : PageModel
 
     public async Task<IActionResult> OnPostBuyNowAsync(int id)
     {
+        // ต้องเข้าสู่ระบบก่อนซื้อ
+        if (!User.Identity!.IsAuthenticated)
+            return RedirectToPage("/Login", new { returnUrl = $"/Auction/{id}" });
+
         var listing = await _db.FridgeListings.FindAsync(id);
         if (listing is null || !listing.BuyNowPrice.HasValue) return NotFound();
 
@@ -87,6 +106,9 @@ public class DetailModel : PageModel
             return RedirectToPage(new { id });
         }
 
+        var currentUser = await _userManager.GetUserAsync(User);
+        var bidderName  = currentUser?.DisplayName ?? User.Identity?.Name ?? "ผู้ใช้ไม่ระบุชื่อ";
+
         listing.CurrentPrice = listing.BuyNowPrice.Value;
         listing.Status       = "ended";
         listing.BidCount++;
@@ -94,7 +116,8 @@ public class DetailModel : PageModel
         _db.BidRecords.Add(new BidRecord
         {
             ListingId  = id,
-            BidderName = "ผู้ใช้ทั่วไป",
+            BidderName = bidderName,
+            UserId     = currentUser?.Id,
             Amount     = listing.BuyNowPrice.Value,
             PlacedAt   = DateTime.Now,
             IsWinning  = true

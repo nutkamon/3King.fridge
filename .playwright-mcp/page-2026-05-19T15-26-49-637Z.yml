@@ -1,0 +1,63 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]: 
+          - text: 3King Fridge
+        - generic [ref=e8]:
+          - list [ref=e9]:
+            - listitem [ref=e10]:
+              - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e12]: 
+                - text: หน้าหลัก
+          - list [ref=e13]:
+            - listitem [ref=e14]:
+              - link " testplay@3king.com" [ref=e15] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e16]: 
+                - text: testplay@3king.com
+              - text:  
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e21]:
+        - generic [ref=e23]: 
+        - generic [ref=e24]: TestUser Playwright
+        - generic [ref=e25]: testplay@3king.com
+        - generic [ref=e26]:
+          - generic [ref=e27]: 
+          - text: สมาชิกตั้งแต่ 19 May 2026
+        - separator [ref=e28]
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]: "1"
+            - generic [ref=e32]: บิดทั้งหมด
+          - generic [ref=e33]:
+            - generic [ref=e34]: "1"
+            - generic [ref=e35]: ชนะ
+          - generic [ref=e36]:
+            - generic [ref=e37]: —
+            - generic [ref=e38]: ใช้จ่าย
+      - generic [ref=e39]:
+        - heading " ประวัติการบิด" [level=4] [ref=e40]:
+          - generic [ref=e41]: 
+          - text: ประวัติการบิด
+        - generic [ref=e43]:
+          - img "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [ref=e45]
+          - generic [ref=e46]:
+            - link "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [ref=e47] [cursor=pointer]:
+              - /url: /Auction/1
+            - generic [ref=e48]:
+              - generic [ref=e49]: กำลังประมูล
+              - text: 19/05/2026 22:26
+          - generic [ref=e50]:
+            - generic [ref=e51]: ฿9,400
+            - generic [ref=e52]:
+              - generic [ref=e53]: 
+              - text: นำอยู่
+  - contentinfo [ref=e54]:
+    - generic [ref=e56]:
+      - generic [ref=e57]: 
+      - text: © 2026 — 3King Fridge

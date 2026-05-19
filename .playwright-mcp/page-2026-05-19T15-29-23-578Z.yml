@@ -1,0 +1,135 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]: 
+          - text: 3King Fridge
+        - generic [ref=e8]:
+          - list [ref=e9]:
+            - listitem [ref=e10]:
+              - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e12]: 
+                - text: หน้าหลัก
+            - listitem [ref=e13]:
+              - link " Admin" [ref=e14] [cursor=pointer]:
+                - /url: /Admin
+                - generic [ref=e15]: 
+                - text: Admin
+          - list [ref=e16]:
+            - listitem [ref=e17]:
+              - link " admin@3king.com" [ref=e18] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e19]: 
+                - text: admin@3king.com
+              - text:  
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - link " กลับ" [ref=e23] [cursor=pointer]:
+        - /url: /Admin
+        - generic [ref=e24]: 
+        - text: กลับ
+      - heading "+ เพิ่มรายการใหม่" [level=2] [ref=e25]:
+        - generic [ref=e26]: +
+        - text: เพิ่มรายการใหม่
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: ชื่อรายการ *
+          - textbox "ชื่อตู้แช่" [ref=e32]
+        - generic [ref=e33]:
+          - generic [ref=e34]: ยี่ห้อ
+          - textbox "เช่น ไอยรา, AS COOL" [ref=e35]
+        - generic [ref=e36]:
+          - generic [ref=e37]: ประเภท
+          - combobox [ref=e38]:
+            - option "ตู้แช่แข็งฝาสไลด์" [selected]
+            - option "ตู้แช่ไอศกรีม"
+            - option "ตู้แช่อาหารสด"
+            - option "ตู้แช่เครื่องดื่ม"
+            - option "ตู้แช่มินิบาร์"
+            - option "ตู้แช่อื่นๆ"
+        - generic [ref=e39]:
+          - generic [ref=e40]: สภาพ
+          - combobox [ref=e41]:
+            - option "ใหม่" [selected]
+            - option "ดีมาก"
+            - option "ดี"
+            - option "พอใช้"
+        - generic [ref=e42]:
+          - generic [ref=e43]: สถานะ
+          - combobox [ref=e44]:
+            - option "เร็วๆ นี้"
+            - option "กำลังประมูล" [selected]
+            - option "ใกล้ปิด"
+            - option "ปิดแล้ว"
+        - generic [ref=e45]:
+          - generic [ref=e46]: รายละเอียด
+          - textbox "รายละเอียดสภาพ ประวัติ หรือข้อมูลเพิ่มเติม" [ref=e47]
+        - generic [ref=e48]:
+          - generic [ref=e49]: รูปภาพ
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - generic [ref=e52]:
+                - generic [ref=e53]: 
+                - text: อัปโหลดไฟล์รูป (jpg, png, webp)
+              - button "Choose File" [ref=e54] [cursor=pointer]
+            - generic [ref=e55]:
+              - generic [ref=e56]:
+                - generic [ref=e57]: 
+                - text: หรือใส่ URL รูปภาพ
+              - textbox "/images/fridges/fridge_01.jpg" [ref=e58]
+        - generic [ref=e59]:
+          - separator [ref=e60]
+          - strong [ref=e61]: ขนาด (ไม่บังคับ)
+        - generic [ref=e62]:
+          - generic [ref=e63]: กว้าง (ซม.)
+          - spinbutton [ref=e64]
+        - generic [ref=e65]:
+          - generic [ref=e66]: สูง (ซม.)
+          - spinbutton [ref=e67]
+        - generic [ref=e68]:
+          - generic [ref=e69]: ลึก (ซม.)
+          - spinbutton [ref=e70]
+        - generic [ref=e71]:
+          - generic [ref=e72]: ความจุ (ลิตร)
+          - spinbutton [ref=e73]
+        - generic [ref=e74]:
+          - separator [ref=e75]
+          - strong [ref=e76]: ราคา
+        - generic [ref=e77]:
+          - generic [ref=e78]: ราคาเริ่มต้น *
+          - generic [ref=e79]:
+            - generic [ref=e80]: ฿
+            - spinbutton [ref=e81]: "0"
+        - generic [ref=e82]:
+          - generic [ref=e83]: ราคาปัจจุบัน
+          - generic [ref=e84]:
+            - generic [ref=e85]: ฿
+            - spinbutton [ref=e86]: "0"
+        - generic [ref=e87]:
+          - generic [ref=e88]: ราคาซื้อทันที
+          - generic [ref=e89]:
+            - generic [ref=e90]: ฿
+            - spinbutton [ref=e91]
+        - generic [ref=e92]:
+          - generic [ref=e93]: บิดขั้นต่ำ (฿)
+          - spinbutton [ref=e94]: "200"
+        - generic [ref=e95]:
+          - generic [ref=e96]: เริ่มประมูล *
+          - textbox [ref=e97]: 0001-01-01T00:00
+        - generic [ref=e98]:
+          - generic [ref=e99]: ปิดประมูล *
+          - textbox [ref=e100]: 0001-01-01T00:00
+      - generic [ref=e101]:
+        - link "ยกเลิก" [ref=e102] [cursor=pointer]:
+          - /url: /Admin
+        - button " บันทึก" [ref=e103] [cursor=pointer]:
+          - generic [ref=e104]: 
+          - text: บันทึก
+  - contentinfo [ref=e105]:
+    - generic [ref=e107]:
+      - generic [ref=e108]: 
+      - text: © 2026 — 3King Fridge

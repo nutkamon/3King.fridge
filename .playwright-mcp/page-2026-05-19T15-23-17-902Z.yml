@@ -1,0 +1,66 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]: 
+          - text: 3King Fridge
+        - generic [ref=e8]:
+          - list [ref=e9]:
+            - listitem [ref=e10]:
+              - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e12]: 
+                - text: หน้าหลัก
+          - list [ref=e13]:
+            - listitem [ref=e14]:
+              - link " เข้าสู่ระบบ" [ref=e15] [cursor=pointer]:
+                - /url: /Login
+                - generic [ref=e16]: 
+                - text: เข้าสู่ระบบ
+            - listitem [ref=e17]:
+              - link " สมัครสมาชิก" [ref=e18] [cursor=pointer]:
+                - /url: /Register
+                - generic [ref=e19]: 
+                - text: สมัครสมาชิก
+  - main [ref=e21]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: 
+        - heading "สมัครสมาชิก" [level=2] [ref=e26]
+        - paragraph [ref=e27]: 3King Fridge Auction
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]: ชื่อที่แสดง
+            - generic [ref=e32]:
+              - generic [ref=e34]: 
+              - textbox "ชื่อ-นามสกุล หรือชื่อเล่น" [ref=e35]
+          - generic [ref=e36]:
+            - generic [ref=e37]: อีเมล
+            - generic [ref=e38]:
+              - generic [ref=e40]: 
+              - textbox "example@email.com" [ref=e41]
+          - generic [ref=e42]:
+            - generic [ref=e43]: รหัสผ่าน
+            - generic [ref=e44]:
+              - generic [ref=e46]: 
+              - textbox "อย่างน้อย 6 ตัวอักษร" [ref=e47]
+          - generic [ref=e48]:
+            - generic [ref=e49]: ยืนยันรหัสผ่าน
+            - generic [ref=e50]:
+              - generic [ref=e52]: 
+              - textbox "พิมพ์รหัสผ่านอีกครั้ง" [ref=e53]
+          - button " สมัครสมาชิก" [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: 
+            - text: สมัครสมาชิก
+        - separator [ref=e56]
+        - generic [ref=e57]:
+          - text: มีบัญชีแล้ว?
+          - link "เข้าสู่ระบบ" [ref=e58] [cursor=pointer]:
+            - /url: /Login
+  - contentinfo [ref=e59]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: 
+      - text: © 2026 — 3King Fridge

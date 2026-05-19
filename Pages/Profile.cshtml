@@ -1,0 +1,114 @@
+@page
+@model _3King.fridge.Pages.ProfileModel
+@{ ViewData["Title"] = "โปรไฟล์ของฉัน"; }
+
+<div class="row g-4">
+
+    @* ── Left: User Info Card ──────────────────────────────── *@
+    <div class="col-lg-4">
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-circle-user"></i>
+            </div>
+            <div class="profile-name">@Model.AppUser!.DisplayName</div>
+            <div class="profile-email text-muted">@Model.AppUser.Email</div>
+            <div class="profile-joined text-muted small mt-1">
+                <i class="fa-solid fa-calendar me-1"></i>
+                สมาชิกตั้งแต่ @Model.AppUser.CreatedAt.ToString("dd MMM yyyy")
+            </div>
+
+            <hr class="my-3" />
+
+            <div class="row g-3 text-center">
+                <div class="col-4">
+                    <div class="profile-stat-num">@Model.MyBids.Count</div>
+                    <div class="profile-stat-label">บิดทั้งหมด</div>
+                </div>
+                <div class="col-4">
+                    <div class="profile-stat-num text-success">@Model.WinCount</div>
+                    <div class="profile-stat-label">ชนะ</div>
+                </div>
+                <div class="col-4">
+                    <div class="profile-stat-num text-sea">
+                        @(Model.TotalSpent > 0 ? $"฿{Model.TotalSpent:N0}" : "—")
+                    </div>
+                    <div class="profile-stat-label">ใช้จ่าย</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* ── Right: Bid History ────────────────────────────────── *@
+    <div class="col-lg-8">
+        <h4 class="mb-3">
+            <i class="fa-solid fa-clock-rotate-left me-2 text-sea"></i>ประวัติการบิด
+        </h4>
+
+        @if (!Model.MyBids.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <i class="fa-solid fa-gavel fa-3x mb-3 opacity-25"></i>
+                <p>ยังไม่มีประวัติการบิด<br />
+                   <a href="/" class="btn btn-sm btn-sea mt-2">
+                       <i class="fa-solid fa-magnifying-glass me-1"></i>ดูรายการประมูล
+                   </a>
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="bid-history-list">
+                @foreach (var item in Model.MyBids)
+                {
+                    var listing = item.Listing;
+                    var bid     = item.Bid;
+                    var isEnded = listing.Status == "ended";
+                    <div class="bid-history-row @(bid.IsWinning && isEnded ? "bid-won" : bid.IsWinning ? "bid-leading" : "")">
+                        <div class="bid-history-img">
+                            <img src="@listing.ImageUrl" alt="@listing.Name"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/60x60/caf0f8/0077b6?text=?';" />
+                        </div>
+                        <div class="bid-history-info flex-grow-1">
+                            <a href="/Auction/@listing.Id" class="bid-history-name">
+                                @listing.Name
+                            </a>
+                            <div class="bid-history-meta">
+                                <span class="badge
+                                    @(listing.Status == "active"  ? "bg-success" :
+                                      listing.Status == "ending"  ? "bg-danger"  :
+                                      listing.Status == "soon"    ? "bg-warning text-dark" : "bg-secondary")">
+                                    @(listing.Status == "active"  ? "กำลังประมูล" :
+                                      listing.Status == "ending"  ? "ใกล้ปิด"     :
+                                      listing.Status == "soon"    ? "เร็วๆ นี้"   : "ปิดแล้ว")
+                                </span>
+                                <span class="text-muted small ms-2">
+                                    @bid.PlacedAt.ToString("dd/MM/yyyy HH:mm")
+                                </span>
+                            </div>
+                        </div>
+                        <div class="bid-history-amount text-end">
+                            <div class="fw-bold text-sea-dark">฿@bid.Amount.ToString("N0")</div>
+                            @if (bid.IsWinning && isEnded)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fa-solid fa-trophy me-1"></i>ชนะ!
+                                </span>
+                            }
+                            else if (bid.IsWinning)
+                            {
+                                <span class="badge bg-primary">
+                                    <i class="fa-solid fa-arrow-up me-1"></i>นำอยู่
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">ถูกแซง</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+</div>

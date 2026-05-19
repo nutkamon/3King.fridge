@@ -1,0 +1,531 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - navigation [ref=e4]:
+        - generic [ref=e5]:
+          - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e7]: 
+            - text: 3King Fridge
+          - generic [ref=e8]:
+            - list [ref=e9]:
+              - listitem [ref=e10]:
+                - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                  - /url: /
+                  - generic [ref=e12]: 
+                  - text: หน้าหลัก
+            - list [ref=e13]:
+              - listitem [ref=e14]:
+                - link " testplay@3king.com" [expanded] [active] [ref=e15] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=e16]: 
+                  - text: testplay@3king.com
+                - list [ref=e429]:
+                  - listitem [ref=e430]:
+                    - link " โปรไฟล์ของฉัน" [ref=e431] [cursor=pointer]:
+                      - /url: /Profile
+                      - generic [ref=e432]: 
+                      - text: โปรไฟล์ของฉัน
+                  - listitem [ref=e433]:
+                    - separator [ref=e434]
+                  - listitem [ref=e435]:
+                    - button " ออกจากระบบ" [ref=e437] [cursor=pointer]:
+                      - generic [ref=e438]: 
+                      - text: ออกจากระบบ
+    - main [ref=e18]:
+      - generic [ref=e20]:
+        - heading " ประมูลตู้แช่มือสอง" [level=1] [ref=e21]:
+          - generic [ref=e22]: 
+          - text: ประมูลตู้แช่มือสอง
+        - paragraph [ref=e23]: คุณภาพเกรด A · ราคาเริ่มต้นสุดคุ้ม · ส่งทั่วไทย
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - generic [ref=e26]: "5"
+            - generic [ref=e27]: กำลังประมูล
+          - generic [ref=e29]:
+            - generic [ref=e30]: "3"
+            - generic [ref=e31]: ใกล้ปิด
+          - generic [ref=e33]:
+            - generic [ref=e34]: "68"
+            - generic [ref=e35]: บิดทั้งหมด
+      - generic [ref=e37]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: 
+          - text: กรอง
+        - group [ref=e42]:
+          - link "ทั้งหมด 10" [ref=e43] [cursor=pointer]:
+            - /url: "?filter=&sort="
+          - link " กำลังประมูล" [ref=e44] [cursor=pointer]:
+            - /url: "?filter=active&sort="
+            - generic [ref=e45]: 
+            - text: กำลังประมูล
+          - link " ใกล้ปิด" [ref=e46] [cursor=pointer]:
+            - /url: "?filter=ending&sort="
+            - generic [ref=e47]: 
+            - text: ใกล้ปิด
+          - link " เร็วๆ นี้" [ref=e48] [cursor=pointer]:
+            - /url: "?filter=soon&sort="
+            - generic [ref=e49]: 
+            - text: เร็วๆ นี้
+          - link " ปิดแล้ว" [ref=e50] [cursor=pointer]:
+            - /url: "?filter=ended&sort="
+            - generic [ref=e51]: 
+            - text: ปิดแล้ว
+        - generic [ref=e53]:
+          - generic [ref=e54]: 
+          - text: เรียง
+        - combobox [ref=e56]:
+          - option "ค่าเริ่มต้น" [selected]
+          - option "ใกล้ปิดก่อน"
+          - 'option "ราคา: น้อย → มาก"'
+          - 'option "ราคา: มาก → น้อย"'
+          - option "ใหม่ล่าสุด"
+      - generic [ref=e57]:
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - img "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [ref=e61]
+            - generic [ref=e62]:
+              - generic [ref=e63]: 
+              - text: กำลังประมูล
+            - generic [ref=e64]:
+              - generic [ref=e65]: 
+              - text: ซื้อเลย
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - generic [ref=e68]: ไม่ระบุยี่ห้อ
+              - generic [ref=e69]: ตู้แช่แข็งฝาสไลด์
+            - heading "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [level=6] [ref=e70]
+            - generic [ref=e71]:
+              - generic [ref=e72]: 
+              - text: "สภาพ:"
+              - strong [ref=e73]: ดี
+            - separator [ref=e74]
+            - generic [ref=e75]:
+              - generic [ref=e76]: ราคาปัจจุบัน
+              - generic [ref=e77]: ฿9,400
+              - generic [ref=e78]: ราคาเริ่มต้น ฿8,000
+            - generic [ref=e79]:
+              - generic [ref=e80]:
+                - generic [ref=e81]: 
+                - strong [ref=e82]: "7"
+                - text: บิด
+              - generic [ref=e83]:
+                - generic [ref=e84]: 
+                - text: 4:28:32 ชม
+            - generic [ref=e85]:
+              - generic [ref=e86]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e87]: ฿18,000
+            - generic [ref=e88]:
+              - generic [ref=e89]:
+                - button " Bid ฿9,400" [ref=e90] [cursor=pointer]:
+                  - generic [ref=e91]: 
+                  - text: Bid
+                  - generic [ref=e92]: ฿9,400
+                - link "" [ref=e93] [cursor=pointer]:
+                  - /url: /Auction/1
+                  - generic [ref=e94]: 
+              - button " ซื้อเลย ฿18,000" [ref=e95] [cursor=pointer]:
+                - generic [ref=e96]: 
+                - text: ซื้อเลย ฿18,000
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - img "ตู้แช่ฝาสไลด์กระจก ลาย Fruity Ice Cream สีเขียว" [ref=e100]
+            - generic [ref=e101]:
+              - generic [ref=e102]: 
+              - text: ใกล้ปิด!
+            - generic [ref=e103]:
+              - generic [ref=e104]: 
+              - text: ซื้อเลย
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - generic [ref=e107]: ไอยรา
+              - generic [ref=e108]: ตู้แช่ไอศกรีม
+            - heading "ตู้แช่ฝาสไลด์กระจก ลาย Fruity Ice Cream สีเขียว" [level=6] [ref=e109]
+            - generic [ref=e110]:
+              - generic [ref=e111]: 
+              - text: "สภาพ:"
+              - strong [ref=e112]: ดีมาก
+            - separator [ref=e113]
+            - generic [ref=e114]:
+              - generic [ref=e115]: ราคาปัจจุบัน
+              - generic [ref=e116]: ฿7,800
+              - generic [ref=e117]: ราคาเริ่มต้น ฿6,500
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]: 
+                - strong [ref=e121]: "8"
+                - text: บิด
+              - generic [ref=e122]:
+                - generic [ref=e123]: 
+                - text: หมดเวลา
+            - generic [ref=e124]:
+              - generic [ref=e125]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e126]: ฿14,000
+            - generic [ref=e127]:
+              - generic [ref=e128]:
+                - button " Bid ฿7,800" [ref=e129] [cursor=pointer]:
+                  - generic [ref=e130]: 
+                  - text: Bid
+                  - generic [ref=e131]: ฿7,800
+                - link "" [ref=e132] [cursor=pointer]:
+                  - /url: /Auction/2
+                  - generic [ref=e133]: 
+              - button " ซื้อเลย ฿14,000" [ref=e134] [cursor=pointer]:
+                - generic [ref=e135]: 
+                - text: ซื้อเลย ฿14,000
+        - generic [ref=e137]:
+          - generic [ref=e138]:
+            - img "ตู้แช่ฝาสไลด์กระจก AS COOL ขนาดใหญ่พิเศษ" [ref=e139]
+            - generic [ref=e140]:
+              - generic [ref=e141]: 
+              - text: เร็วๆ นี้
+            - generic [ref=e142]:
+              - generic [ref=e143]: 
+              - text: ซื้อเลย
+          - generic [ref=e144]:
+            - generic [ref=e145]:
+              - generic [ref=e146]: AS COOL
+              - generic [ref=e147]: ตู้แช่แข็งฝาสไลด์
+            - heading "ตู้แช่ฝาสไลด์กระจก AS COOL ขนาดใหญ่พิเศษ" [level=6] [ref=e148]
+            - generic [ref=e149]:
+              - generic [ref=e150]: 
+              - text: "สภาพ:"
+              - strong [ref=e151]: ดีมาก
+            - separator [ref=e152]
+            - generic [ref=e153]:
+              - generic [ref=e154]: ราคาปัจจุบัน
+              - generic [ref=e155]: ฿12,000
+              - generic [ref=e156]: ราคาเริ่มต้น ฿12,000
+            - generic [ref=e157]:
+              - generic [ref=e158]:
+                - generic [ref=e159]: 
+                - strong [ref=e160]: "0"
+                - text: บิด
+              - generic [ref=e161]:
+                - generic [ref=e162]: 
+                - text: เร็วๆ นี้
+            - generic [ref=e163]:
+              - generic [ref=e164]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e165]: ฿25,000
+            - generic [ref=e166]:
+              - button " แจ้งเตือนเมื่อเปิด" [disabled]:
+                - generic: 
+                - text: แจ้งเตือนเมื่อเปิด
+        - generic [ref=e168]:
+          - generic [ref=e169]:
+            - img "ตู้แช่ฝาสไลด์กระจก ลายสิงหาอาหารสด สีแดง" [ref=e170]
+            - generic [ref=e171]:
+              - generic [ref=e172]: 
+              - text: ใกล้ปิด!
+          - generic [ref=e173]:
+            - generic [ref=e174]:
+              - generic [ref=e175]: ไม่ระบุยี่ห้อ
+              - generic [ref=e176]: ตู้แช่อาหารสด
+            - heading "ตู้แช่ฝาสไลด์กระจก ลายสิงหาอาหารสด สีแดง" [level=6] [ref=e177]
+            - generic [ref=e178]:
+              - generic [ref=e179]: 
+              - text: "สภาพ:"
+              - strong [ref=e180]: ดี
+            - separator [ref=e181]
+            - generic [ref=e182]:
+              - generic [ref=e183]: ราคาปัจจุบัน
+              - generic [ref=e184]: ฿10,500
+              - generic [ref=e185]: ราคาเริ่มต้น ฿7,500
+            - generic [ref=e186]:
+              - generic [ref=e187]:
+                - generic [ref=e188]: 
+                - strong [ref=e189]: "15"
+                - text: บิด
+              - generic [ref=e190]:
+                - generic [ref=e191]: 
+                - text: หมดเวลา
+            - generic [ref=e193]:
+              - button " Bid ฿10,500" [ref=e194] [cursor=pointer]:
+                - generic [ref=e195]: 
+                - text: Bid
+                - generic [ref=e196]: ฿10,500
+              - link "" [ref=e197] [cursor=pointer]:
+                - /url: /Auction/4
+                - generic [ref=e198]: 
+        - generic [ref=e200]:
+          - generic [ref=e201]:
+            - img "ตู้แช่ฝาสไลด์กระจก LA GLACE Fruit Ice Cream Pop" [ref=e202]
+            - generic [ref=e203]:
+              - generic [ref=e204]: 
+              - text: กำลังประมูล
+            - generic [ref=e205]:
+              - generic [ref=e206]: 
+              - text: ซื้อเลย
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - generic [ref=e209]: LA GLACE
+              - generic [ref=e210]: ตู้แช่ไอศกรีม
+            - heading "ตู้แช่ฝาสไลด์กระจก LA GLACE Fruit Ice Cream Pop" [level=6] [ref=e211]
+            - generic [ref=e212]:
+              - generic [ref=e213]: 
+              - text: "สภาพ:"
+              - strong [ref=e214]: ดี
+            - separator [ref=e215]
+            - generic [ref=e216]:
+              - generic [ref=e217]: ราคาปัจจุบัน
+              - generic [ref=e218]: ฿6,800
+              - generic [ref=e219]: ราคาเริ่มต้น ฿5,500
+            - generic [ref=e220]:
+              - generic [ref=e221]:
+                - generic [ref=e222]: 
+                - strong [ref=e223]: "7"
+                - text: บิด
+              - generic [ref=e224]:
+                - generic [ref=e225]: 
+                - text: 14:28:32 ชม
+            - generic [ref=e226]:
+              - generic [ref=e227]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e228]: ฿12,000
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - button " Bid ฿6,800" [ref=e231] [cursor=pointer]:
+                  - generic [ref=e232]: 
+                  - text: Bid
+                  - generic [ref=e233]: ฿6,800
+                - link "" [ref=e234] [cursor=pointer]:
+                  - /url: /Auction/5
+                  - generic [ref=e235]: 
+              - button " ซื้อเลย ฿12,000" [ref=e236] [cursor=pointer]:
+                - generic [ref=e237]: 
+                - text: ซื้อเลย ฿12,000
+        - generic [ref=e239]:
+          - generic [ref=e240]:
+            - img "ตู้แช่ฝาสไลด์กระจก FROZEN MEAT ดีไซน์สะอาด" [ref=e241]
+            - generic [ref=e242]:
+              - generic [ref=e243]: 
+              - text: กำลังประมูล
+            - generic [ref=e244]:
+              - generic [ref=e245]: 
+              - text: ซื้อเลย
+          - generic [ref=e246]:
+            - generic [ref=e247]:
+              - generic [ref=e248]: ไม่ระบุยี่ห้อ
+              - generic [ref=e249]: ตู้แช่แข็งฝาสไลด์
+            - heading "ตู้แช่ฝาสไลด์กระจก FROZEN MEAT ดีไซน์สะอาด" [level=6] [ref=e250]
+            - generic [ref=e251]:
+              - generic [ref=e252]: 
+              - text: "สภาพ:"
+              - strong [ref=e253]: ดีมาก
+            - separator [ref=e254]
+            - generic [ref=e255]:
+              - generic [ref=e256]: ราคาปัจจุบัน
+              - generic [ref=e257]: ฿14,000
+              - generic [ref=e258]: ราคาเริ่มต้น ฿11,000
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - generic [ref=e261]: 
+                - strong [ref=e262]: "9"
+                - text: บิด
+              - generic [ref=e263]:
+                - generic [ref=e264]: 
+                - text: 22:28:32 ชม
+            - generic [ref=e265]:
+              - generic [ref=e266]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e267]: ฿22,000
+            - generic [ref=e268]:
+              - generic [ref=e269]:
+                - button " Bid ฿14,000" [ref=e270] [cursor=pointer]:
+                  - generic [ref=e271]: 
+                  - text: Bid
+                  - generic [ref=e272]: ฿14,000
+                - link "" [ref=e273] [cursor=pointer]:
+                  - /url: /Auction/6
+                  - generic [ref=e274]: 
+              - button " ซื้อเลย ฿22,000" [ref=e275] [cursor=pointer]:
+                - generic [ref=e276]: 
+                - text: ซื้อเลย ฿22,000
+        - generic [ref=e278]:
+          - generic [ref=e279]:
+            - img "ตู้แช่ฝาสไลด์กระจก Fruity วานิลา Ice Cream POP POP สีชมพู" [ref=e280]
+            - generic [ref=e281]:
+              - generic [ref=e282]: 
+              - text: กำลังประมูล
+            - generic [ref=e283]:
+              - generic [ref=e284]: 
+              - text: ซื้อเลย
+          - generic [ref=e285]:
+            - generic [ref=e286]:
+              - generic [ref=e287]: Fruty วานิลา
+              - generic [ref=e288]: ตู้แช่ไอศกรีม
+            - heading "ตู้แช่ฝาสไลด์กระจก Fruity วานิลา Ice Cream POP POP สีชมพู" [level=6] [ref=e289]
+            - generic [ref=e290]:
+              - generic [ref=e291]: 
+              - text: "สภาพ:"
+              - strong [ref=e292]: ดี
+            - separator [ref=e293]
+            - generic [ref=e294]:
+              - generic [ref=e295]: ราคาปัจจุบัน
+              - generic [ref=e296]: ฿7,200
+              - generic [ref=e297]: ราคาเริ่มต้น ฿6,000
+            - generic [ref=e298]:
+              - generic [ref=e299]:
+                - generic [ref=e300]: 
+                - strong [ref=e301]: "6"
+                - text: บิด
+              - generic [ref=e302]:
+                - generic [ref=e303]: 
+                - text: 1ว 10ชม 28น
+            - generic [ref=e304]:
+              - generic [ref=e305]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e306]: ฿13,500
+            - generic [ref=e307]:
+              - generic [ref=e308]:
+                - button " Bid ฿7,200" [ref=e309] [cursor=pointer]:
+                  - generic [ref=e310]: 
+                  - text: Bid
+                  - generic [ref=e311]: ฿7,200
+                - link "" [ref=e312] [cursor=pointer]:
+                  - /url: /Auction/7
+                  - generic [ref=e313]: 
+              - button " ซื้อเลย ฿13,500" [ref=e314] [cursor=pointer]:
+                - generic [ref=e315]: 
+                - text: ซื้อเลย ฿13,500
+        - generic [ref=e317]:
+          - generic [ref=e318]:
+            - img "ตู้แช่ฝาสไลด์กระจก ไอยรา FRUITY ICE CREAM POP สีเขียวอ่อน" [ref=e319]
+            - generic [ref=e320]:
+              - generic [ref=e321]: 
+              - text: เร็วๆ นี้
+            - generic [ref=e322]:
+              - generic [ref=e323]: 
+              - text: ซื้อเลย
+          - generic [ref=e324]:
+            - generic [ref=e325]:
+              - generic [ref=e326]: ไอยรา
+              - generic [ref=e327]: ตู้แช่ไอศกรีม
+            - heading "ตู้แช่ฝาสไลด์กระจก ไอยรา FRUITY ICE CREAM POP สีเขียวอ่อน" [level=6] [ref=e328]
+            - generic [ref=e329]:
+              - generic [ref=e330]: 
+              - text: "สภาพ:"
+              - strong [ref=e331]: พอใช้
+            - separator [ref=e332]
+            - generic [ref=e333]:
+              - generic [ref=e334]: ราคาปัจจุบัน
+              - generic [ref=e335]: ฿4,500
+              - generic [ref=e336]: ราคาเริ่มต้น ฿4,500
+            - generic [ref=e337]:
+              - generic [ref=e338]:
+                - generic [ref=e339]: 
+                - strong [ref=e340]: "0"
+                - text: บิด
+              - generic [ref=e341]:
+                - generic [ref=e342]: 
+                - text: เร็วๆ นี้
+            - generic [ref=e343]:
+              - generic [ref=e344]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e345]: ฿9,000
+            - generic [ref=e346]:
+              - button " แจ้งเตือนเมื่อเปิด" [disabled]:
+                - generic: 
+                - text: แจ้งเตือนเมื่อเปิด
+        - generic [ref=e348]:
+          - generic [ref=e349]:
+            - img "ตู้แช่ฝาสไลด์กระจก FRUITY ICE CREAM POP สีชมพูอ่อน" [ref=e350]
+            - generic [ref=e351]:
+              - generic [ref=e352]: 
+              - text: กำลังประมูล
+            - generic [ref=e353]:
+              - generic [ref=e354]: 
+              - text: ซื้อเลย
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - generic [ref=e357]: ไม่ระบุยี่ห้อ
+              - generic [ref=e358]: ตู้แช่ไอศกรีม
+            - heading "ตู้แช่ฝาสไลด์กระจก FRUITY ICE CREAM POP สีชมพูอ่อน" [level=6] [ref=e359]
+            - generic [ref=e360]:
+              - generic [ref=e361]: 
+              - text: "สภาพ:"
+              - strong [ref=e362]: ดี
+            - separator [ref=e363]
+            - generic [ref=e364]:
+              - generic [ref=e365]: ราคาปัจจุบัน
+              - generic [ref=e366]: ฿8,400
+              - generic [ref=e367]: ราคาเริ่มต้น ฿6,800
+            - generic [ref=e368]:
+              - generic [ref=e369]:
+                - generic [ref=e370]: 
+                - strong [ref=e371]: "5"
+                - text: บิด
+              - generic [ref=e372]:
+                - generic [ref=e373]: 
+                - text: 8:28:32 ชม
+            - generic [ref=e374]:
+              - generic [ref=e375]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e376]: ฿15,000
+            - generic [ref=e377]:
+              - generic [ref=e378]:
+                - button " Bid ฿8,400" [ref=e379] [cursor=pointer]:
+                  - generic [ref=e380]: 
+                  - text: Bid
+                  - generic [ref=e381]: ฿8,400
+                - link "" [ref=e382] [cursor=pointer]:
+                  - /url: /Auction/9
+                  - generic [ref=e383]: 
+              - button " ซื้อเลย ฿15,000" [ref=e384] [cursor=pointer]:
+                - generic [ref=e385]: 
+                - text: ซื้อเลย ฿15,000
+        - generic [ref=e387]:
+          - generic [ref=e388]:
+            - img "ตู้แช่ฝาสไลด์กระจก Multi-tray ขนาดใหญ่พิเศษ" [ref=e389]
+            - generic [ref=e390]:
+              - generic [ref=e391]: 
+              - text: ใกล้ปิด!
+            - generic [ref=e392]:
+              - generic [ref=e393]: 
+              - text: ซื้อเลย
+          - generic [ref=e394]:
+            - generic [ref=e395]:
+              - generic [ref=e396]: ไม่ระบุยี่ห้อ
+              - generic [ref=e397]: ตู้แช่แข็งฝาสไลด์
+            - heading "ตู้แช่ฝาสไลด์กระจก Multi-tray ขนาดใหญ่พิเศษ" [level=6] [ref=e398]
+            - generic [ref=e399]:
+              - generic [ref=e400]: 
+              - text: "สภาพ:"
+              - strong [ref=e401]: ดีมาก
+            - separator [ref=e402]
+            - generic [ref=e403]:
+              - generic [ref=e404]: ราคาปัจจุบัน
+              - generic [ref=e405]: ฿18,500
+              - generic [ref=e406]: ราคาเริ่มต้น ฿15,000
+            - generic [ref=e407]:
+              - generic [ref=e408]:
+                - generic [ref=e409]: 
+                - strong [ref=e410]: "11"
+                - text: บิด
+              - generic [ref=e411]:
+                - generic [ref=e412]: 
+                - text: หมดเวลา
+            - generic [ref=e413]:
+              - generic [ref=e414]: 
+              - text: "ซื้อเลย:"
+              - strong [ref=e415]: ฿32,000
+            - generic [ref=e416]:
+              - generic [ref=e417]:
+                - button " Bid ฿18,500" [ref=e418] [cursor=pointer]:
+                  - generic [ref=e419]: 
+                  - text: Bid
+                  - generic [ref=e420]: ฿18,500
+                - link "" [ref=e421] [cursor=pointer]:
+                  - /url: /Auction/10
+                  - generic [ref=e422]: 
+              - button " ซื้อเลย ฿32,000" [ref=e423] [cursor=pointer]:
+                - generic [ref=e424]: 
+                - text: ซื้อเลย ฿32,000
+    - contentinfo [ref=e425]:
+      - generic [ref=e427]:
+        - generic [ref=e428]: 
+        - text: © 2026 — 3King Fridge
+  - text:     

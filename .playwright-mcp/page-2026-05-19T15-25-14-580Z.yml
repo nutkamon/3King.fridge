@@ -1,0 +1,58 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]: 
+          - text: 3King Fridge
+        - generic [ref=e8]:
+          - list [ref=e9]:
+            - listitem [ref=e10]:
+              - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e12]: 
+                - text: หน้าหลัก
+          - list [ref=e13]:
+            - listitem [ref=e14]:
+              - link " testplay@3king.com" [ref=e15] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e16]: 
+                - text: testplay@3king.com
+              - text:  
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e21]:
+        - generic [ref=e23]: 
+        - generic [ref=e24]: TestUser Playwright
+        - generic [ref=e25]: testplay@3king.com
+        - generic [ref=e26]:
+          - generic [ref=e27]: 
+          - text: สมาชิกตั้งแต่ 19 May 2026
+        - separator [ref=e28]
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]: "0"
+            - generic [ref=e32]: บิดทั้งหมด
+          - generic [ref=e33]:
+            - generic [ref=e34]: "0"
+            - generic [ref=e35]: ชนะ
+          - generic [ref=e36]:
+            - generic [ref=e37]: —
+            - generic [ref=e38]: ใช้จ่าย
+      - generic [ref=e39]:
+        - heading " ประวัติการบิด" [level=4] [ref=e40]:
+          - generic [ref=e41]: 
+          - text: ประวัติการบิด
+        - generic [ref=e42]:
+          - generic [ref=e43]: 
+          - paragraph [ref=e44]:
+            - text: ยังไม่มีประวัติการบิด
+            - link " ดูรายการประมูล" [ref=e45] [cursor=pointer]:
+              - /url: /
+              - generic [ref=e46]: 
+              - text: ดูรายการประมูล
+  - contentinfo [ref=e47]:
+    - generic [ref=e49]:
+      - generic [ref=e50]: 
+      - text: © 2026 — 3King Fridge

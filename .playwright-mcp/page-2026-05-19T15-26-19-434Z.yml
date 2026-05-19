@@ -1,0 +1,192 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - link " 3King Fridge" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e7]: 
+          - text: 3King Fridge
+        - generic [ref=e8]:
+          - list [ref=e9]:
+            - listitem [ref=e10]:
+              - link " หน้าหลัก" [ref=e11] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e12]: 
+                - text: หน้าหลัก
+          - list [ref=e13]:
+            - listitem [ref=e14]:
+              - link " testplay@3king.com" [ref=e15] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e16]: 
+                - text: testplay@3king.com
+              - text:  
+  - main [ref=e18]:
+    - link " กลับหน้าหลัก" [ref=e20] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e21]: 
+      - text: กลับหน้าหลัก
+    - alert [ref=e22]:
+      - generic [ref=e23]: 
+      - text: บิด ฿9,400 สำเร็จ!
+      - button [ref=e24] [cursor=pointer]
+    - generic [ref=e25]:
+      - generic [ref=e27]:
+        - img "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [ref=e28]
+        - generic [ref=e29]: กำลังประมูล
+        - generic [ref=e30]:
+          - generic [ref=e31]: 
+          - text: ซื้อเลย
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]: ไม่ระบุยี่ห้อ
+          - generic [ref=e35]: ตู้แช่แข็งฝาสไลด์
+        - heading "ตู้แช่ฝาสไลด์กระจก ลายพริกแกง ขนาดใหญ่" [level=1] [ref=e36]
+        - generic [ref=e37]:
+          - generic [ref=e38]: 
+          - text: "สภาพ:"
+          - strong [ref=e39]: ดี
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - generic [ref=e43]: ราคาเริ่มต้น
+              - generic [ref=e44]: ฿8,000
+            - generic [ref=e45]:
+              - generic [ref=e46]: ราคาปัจจุบัน
+              - generic [ref=e47]: ฿9,400
+            - generic [ref=e48]:
+              - generic [ref=e49]: บิดทั้งหมด
+              - generic [ref=e50]:
+                - generic [ref=e51]: 
+                - text: "7"
+          - generic [ref=e52]:
+            - text: "ราคาซื้อทันที:"
+            - strong [ref=e53]: ฿18,000
+        - generic [ref=e54]:
+          - generic [ref=e55]: 
+          - text: "เหลือเวลา: 4:29:35 ชม."
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]: 
+            - text: ขนาดและข้อมูลจำเพาะ
+          - generic [ref=e59]:
+            - generic [ref=e61]:
+              - generic [ref=e62]: กว้าง
+              - generic [ref=e63]: 150 ซม.
+            - generic [ref=e65]:
+              - generic [ref=e66]: สูง
+              - generic [ref=e67]: 90 ซม.
+            - generic [ref=e69]:
+              - generic [ref=e70]: ลึก
+              - generic [ref=e71]: 75 ซม.
+            - generic [ref=e73]:
+              - generic [ref=e74]: ความจุ
+              - generic [ref=e75]: 400.0 ลิตร
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - generic [ref=e78]: 
+            - text: รายละเอียด
+          - paragraph [ref=e79]: ตู้แช่ฝาสไลด์กระจกขนาดใหญ่ สติ๊กเกอร์ลายพริกแกงต้นตำรับไทยแท้ มีถาดสแตนเลส 8 ช่อง สภาพพร้อมใช้งาน ระบบความเย็นทำงานปกติ
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - generic [ref=e82]: 
+            - text: ใส่ราคาบิด
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - generic [ref=e85]: ฿
+              - spinbutton [ref=e86]: "9600"
+              - button " ยืนยันบิด" [ref=e87] [cursor=pointer]:
+                - generic [ref=e88]: 
+                - text: ยืนยันบิด
+            - generic [ref=e89]:
+              - generic [ref=e90]: "บิดเร็ว:"
+              - button "+500" [ref=e91] [cursor=pointer]
+              - button "+1,000" [ref=e92] [cursor=pointer]
+              - button "+2,000" [ref=e93] [cursor=pointer]
+              - button "+5,000" [ref=e94] [cursor=pointer]
+            - text: บิดขั้นต่ำ ฿9,600 (เพิ่มครั้งละ ฿200)
+          - button " ซื้อทันที ฿18,000" [ref=e96] [cursor=pointer]:
+            - generic [ref=e97]: 
+            - text: ซื้อทันที ฿18,000
+    - generic [ref=e98]:
+      - heading " ประวัติการบิด 7" [level=4] [ref=e99]:
+        - generic [ref=e100]: 
+        - text: ประวัติการบิด
+        - generic [ref=e101]: "7"
+      - table [ref=e103]:
+        - rowgroup [ref=e104]:
+          - row "# ผู้บิด ราคา เวลา สถานะ" [ref=e105]:
+            - columnheader "#" [ref=e106]
+            - columnheader "ผู้บิด" [ref=e107]
+            - columnheader "ราคา" [ref=e108]
+            - columnheader "เวลา" [ref=e109]
+            - columnheader "สถานะ" [ref=e110]
+        - rowgroup [ref=e111]:
+          - row "1  TestUser Playwright ฿9,400 19/05/2026 22:26:18  ชนะ" [ref=e112]:
+            - cell "1" [ref=e113]
+            - cell " TestUser Playwright" [ref=e114]:
+              - generic [ref=e115]: 
+              - text: TestUser Playwright
+            - cell "฿9,400" [ref=e116]
+            - cell "19/05/2026 22:26:18" [ref=e117]
+            - cell " ชนะ" [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]: 
+                - text: ชนะ
+          - row "2  คุณนิรันดร์ ฿8,557 19/05/2026 07:22:54 แพ้" [ref=e121]:
+            - cell "2" [ref=e122]
+            - cell " คุณนิรันดร์" [ref=e123]:
+              - generic [ref=e124]: 
+              - text: คุณนิรันดร์
+            - cell "฿8,557" [ref=e125]
+            - cell "19/05/2026 07:22:54" [ref=e126]
+            - cell "แพ้" [ref=e127]:
+              - generic [ref=e128]: แพ้
+          - row "3  คุณวิชัย ฿10,542 18/05/2026 21:20:54 แพ้" [ref=e129]:
+            - cell "3" [ref=e130]
+            - cell " คุณวิชัย" [ref=e131]:
+              - generic [ref=e132]: 
+              - text: คุณวิชัย
+            - cell "฿10,542" [ref=e133]
+            - cell "18/05/2026 21:20:54" [ref=e134]
+            - cell "แพ้" [ref=e135]:
+              - generic [ref=e136]: แพ้
+          - row "4  คุณอนุชา ฿12,180 18/05/2026 03:02:54 แพ้" [ref=e137]:
+            - cell "4" [ref=e138]
+            - cell " คุณอนุชา" [ref=e139]:
+              - generic [ref=e140]: 
+              - text: คุณอนุชา
+            - cell "฿12,180" [ref=e141]
+            - cell "18/05/2026 03:02:54" [ref=e142]
+            - cell "แพ้" [ref=e143]:
+              - generic [ref=e144]: แพ้
+          - row "5  คุณลลิตา ฿11,294 17/05/2026 22:26:54 แพ้" [ref=e145]:
+            - cell "5" [ref=e146]
+            - cell " คุณลลิตา" [ref=e147]:
+              - generic [ref=e148]: 
+              - text: คุณลลิตา
+            - cell "฿11,294" [ref=e149]
+            - cell "17/05/2026 22:26:54" [ref=e150]
+            - cell "แพ้" [ref=e151]:
+              - generic [ref=e152]: แพ้
+          - row "6  คุณมานี ฿9,718 17/05/2026 19:52:54 แพ้" [ref=e153]:
+            - cell "6" [ref=e154]
+            - cell " คุณมานี" [ref=e155]:
+              - generic [ref=e156]: 
+              - text: คุณมานี
+            - cell "฿9,718" [ref=e157]
+            - cell "17/05/2026 19:52:54" [ref=e158]
+            - cell "แพ้" [ref=e159]:
+              - generic [ref=e160]: แพ้
+          - row "7  คุณลลิตา ฿9,308 17/05/2026 12:39:54 แพ้" [ref=e161]:
+            - cell "7" [ref=e162]
+            - cell " คุณลลิตา" [ref=e163]:
+              - generic [ref=e164]: 
+              - text: คุณลลิตา
+            - cell "฿9,308" [ref=e165]
+            - cell "17/05/2026 12:39:54" [ref=e166]
+            - cell "แพ้" [ref=e167]:
+              - generic [ref=e168]: แพ้
+  - contentinfo [ref=e169]:
+    - generic [ref=e171]:
+      - generic [ref=e172]: 
+      - text: © 2026 — 3King Fridge

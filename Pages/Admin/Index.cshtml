@@ -13,25 +13,61 @@
 
 @* Stats *@
 <div class="row g-3 mb-4">
-    <div class="col-sm-4">
+    <div class="col-6 col-sm-3">
         <div class="admin-stat-card">
             <i class="fa-solid fa-list fa-lg text-sea mb-1"></i>
             <div class="admin-stat-num">@Model.Listings.Count</div>
             <div class="admin-stat-label">รายการทั้งหมด</div>
         </div>
     </div>
-    <div class="col-sm-4">
+    <div class="col-6 col-sm-3">
         <div class="admin-stat-card">
             <i class="fa-solid fa-circle-play fa-lg text-success mb-1"></i>
-            <div class="admin-stat-num">@Model.Listings.Count(x => x.Status == "active" || x.Status == "ending")</div>
+            <div class="admin-stat-num">@(Model.CntActive + Model.CntEnding)</div>
             <div class="admin-stat-label">กำลังประมูล</div>
         </div>
     </div>
-    <div class="col-sm-4">
+    <div class="col-6 col-sm-3">
         <div class="admin-stat-card">
             <i class="fa-solid fa-gavel fa-lg text-warning mb-1"></i>
             <div class="admin-stat-num">@Model.TotalBids</div>
             <div class="admin-stat-label">บิดทั้งหมด</div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-3">
+        <div class="admin-stat-card">
+            <i class="fa-solid fa-users fa-lg text-info mb-1"></i>
+            <div class="admin-stat-num">@Model.TotalUsers</div>
+            <div class="admin-stat-label">สมาชิก</div>
+        </div>
+    </div>
+</div>
+
+@* Revenue highlight *@
+@if (Model.TotalRevenue > 0)
+{
+    <div class="alert alert-success d-flex align-items-center gap-2 mb-4 py-2">
+        <i class="fa-solid fa-circle-dollar-to-slot fa-lg"></i>
+        <span>ยอดขายรวม (ปิดแล้ว): <strong>฿@Model.TotalRevenue.ToString("N0")</strong></span>
+    </div>
+}
+
+@* Charts row *@
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="admin-chart-card">
+            <div class="admin-chart-title">
+                <i class="fa-solid fa-chart-pie me-1"></i>สถานะรายการ
+            </div>
+            <canvas id="statusChart" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="admin-chart-card">
+            <div class="admin-chart-title">
+                <i class="fa-solid fa-chart-bar me-1"></i>จำนวนบิดต่อรายการ (Top 8)
+            </div>
+            <canvas id="bidChart" height="200"></canvas>
         </div>
     </div>
 </div>
@@ -93,3 +129,58 @@
         </tbody>
     </table>
 </div>
+
+@section Scripts {
+@{
+    var top8 = Model.Listings.OrderByDescending(x => x.BidCount).Take(8).ToList();
+    var bidLabelsJson = System.Text.Json.JsonSerializer.Serialize(
+        top8.Select(x => x.Name.Length > 22 ? x.Name.Substring(0, 22) : x.Name).ToArray());
+    var bidDataJson   = System.Text.Json.JsonSerializer.Serialize(
+        top8.Select(x => x.BidCount).ToArray());
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    // ── Status Doughnut ────────────────────────────────────────
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['กำลังประมูล', 'ใกล้ปิด', 'เร็วๆ นี้', 'ปิดแล้ว'],
+            datasets: [{
+                data: [@Model.CntActive, @Model.CntEnding, @Model.CntSoon, @Model.CntEnded],
+                backgroundColor: ['#20c997', '#dc3545', '#ffc107', '#6c757d'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'Kanit' } } } },
+            cutout: '65%'
+        }
+    });
+
+    // ── Bid Count Bar ──────────────────────────────────────────
+    new Chart(document.getElementById('bidChart'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(bidLabelsJson),
+            datasets: [{
+                label: 'จำนวนบิด',
+                data: @Html.Raw(bidDataJson),
+                backgroundColor: 'rgba(0, 119, 182, 0.75)',
+                borderColor: '#0077b6',
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { ticks: { font: { family: 'Kanit', size: 11 }, maxRotation: 30 } },
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+})();
+</script>
+}
