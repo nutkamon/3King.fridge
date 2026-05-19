@@ -1,0 +1,23 @@
+## ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## SQLite DB
+*.db
+*.db-shm
+*.db-wal
+
+## Secrets / appsettings override
+appsettings.Development.json
+**/secrets.json
+
+## Logs
+logs/
+*.log
+
+## OS
+.DS_Store
+Thumbs.db

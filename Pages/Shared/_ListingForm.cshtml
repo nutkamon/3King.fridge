@@ -1,0 +1,104 @@
+@model _3King.fridge.Models.FridgeListing
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label class="form-label fw-semibold">ชื่อรายการ <span class="text-danger">*</span></label>
+        <input asp-for="Name" class="form-control" placeholder="ชื่อตู้แช่" required />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">ยี่ห้อ</label>
+        <input asp-for="Brand" class="form-control" placeholder="เช่น ไอยรา, AS COOL" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">ประเภท</label>
+        <select asp-for="Type" class="form-select">
+            <option>ตู้แช่แข็งฝาสไลด์</option>
+            <option>ตู้แช่ไอศกรีม</option>
+            <option>ตู้แช่อาหารสด</option>
+            <option>ตู้แช่เครื่องดื่ม</option>
+            <option>ตู้แช่มินิบาร์</option>
+            <option>ตู้แช่อื่นๆ</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">สภาพ</label>
+        <select asp-for="Condition" class="form-select">
+            <option>ใหม่</option>
+            <option>ดีมาก</option>
+            <option>ดี</option>
+            <option>พอใช้</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">สถานะ</label>
+        <select asp-for="Status" class="form-select">
+            <option value="soon">เร็วๆ นี้</option>
+            <option value="active">กำลังประมูล</option>
+            <option value="ending">ใกล้ปิด</option>
+            <option value="ended">ปิดแล้ว</option>
+        </select>
+    </div>
+    <div class="col-12">
+        <label class="form-label fw-semibold">รายละเอียด</label>
+        <textarea asp-for="Description" class="form-control" rows="3"
+                  placeholder="รายละเอียดสภาพ ประวัติ หรือข้อมูลเพิ่มเติม"></textarea>
+    </div>
+    <div class="col-12">
+        <label class="form-label fw-semibold">URL รูปภาพ</label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="/images/fridges/fridge_01.jpg" />
+    </div>
+
+    <div class="col-12"><hr class="my-1" /><strong class="text-sea-dark">ขนาด (ไม่บังคับ)</strong></div>
+    <div class="col-md-3">
+        <label class="form-label">กว้าง (ซม.)</label>
+        <input asp-for="WidthCm" type="number" class="form-control" placeholder="120" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">สูง (ซม.)</label>
+        <input asp-for="HeightCm" type="number" class="form-control" placeholder="90" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">ลึก (ซม.)</label>
+        <input asp-for="DepthCm" type="number" class="form-control" placeholder="85" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">ความจุ (ลิตร)</label>
+        <input asp-for="CapacityL" type="number" step="0.1" class="form-control" placeholder="300" />
+    </div>
+
+    <div class="col-12"><hr class="my-1" /><strong class="text-sea-dark">ราคา</strong></div>
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">ราคาเริ่มต้น <span class="text-danger">*</span></label>
+        <div class="input-group">
+            <span class="input-group-text">฿</span>
+            <input asp-for="StartPrice" type="number" step="100" class="form-control" required />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">ราคาปัจจุบัน</label>
+        <div class="input-group">
+            <span class="input-group-text">฿</span>
+            <input asp-for="CurrentPrice" type="number" step="100" class="form-control" />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">ราคาซื้อทันที</label>
+        <div class="input-group">
+            <span class="input-group-text">฿</span>
+            <input asp-for="BuyNowPrice" type="number" step="100" class="form-control" placeholder="(ไม่บังคับ)" />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">บิดขั้นต่ำ (฿)</label>
+        <input asp-for="MinIncrement" type="number" step="50" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-semibold">เริ่มประมูล <span class="text-danger">*</span></label>
+        <input asp-for="StartAt" type="datetime-local" class="form-control" required />
+    </div>
+    <div class="col-md-6">
+        <label class="form-label fw-semibold">ปิดประมูล <span class="text-danger">*</span></label>
+        <input asp-for="EndAt" type="datetime-local" class="form-control" required />
+    </div>
+</div>

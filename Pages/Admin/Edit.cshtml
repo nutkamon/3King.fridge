@@ -1,0 +1,25 @@
+@page "/Admin/Edit/{id:int}"
+@model _3King.fridge.Pages.Admin.EditModel
+@{ ViewData["Title"] = "แก้ไขรายการ"; }
+
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="/Admin" class="btn btn-sm btn-outline-secondary">
+        <i class="fa-solid fa-arrow-left me-1"></i>กลับ
+    </a>
+    <h2 class="mb-0"><i class="fa-solid fa-pen me-2 text-sea"></i>แก้ไขรายการ</h2>
+</div>
+
+<div class="admin-form-card">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Item.Id" />
+        <input type="hidden" asp-for="Item.CreatedAt" />
+        <partial name="_ListingForm" model="Model.Item" />
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <a href="/Admin" class="btn btn-outline-secondary">ยกเลิก</a>
+            <button type="submit" class="btn btn-sea">
+                <i class="fa-solid fa-save me-1"></i>บันทึก
+            </button>
+        </div>
+    </form>
+</div>

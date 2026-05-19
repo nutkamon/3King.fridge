@@ -1,0 +1,71 @@
+@page
+@model _3King.fridge.Pages.RegisterModel
+@{ ViewData["Title"] = "สมัครสมาชิก"; }
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="fa-solid fa-snowflake fa-2x mb-2"></i>
+            <h2>สมัครสมาชิก</h2>
+            <p class="mb-0 opacity-75">3King Fridge Auction</p>
+        </div>
+        <div class="auth-body">
+            @if (Model.ErrorMsg is not null)
+            {
+                <div class="alert alert-danger py-2">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i>@Model.ErrorMsg
+                </div>
+            }
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ชื่อที่แสดง</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" asp-for="DisplayName" class="form-control"
+                               placeholder="ชื่อ-นามสกุล หรือชื่อเล่น" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">อีเมล</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="email" asp-for="Email" class="form-control"
+                               placeholder="example@email.com" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">รหัสผ่าน</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" asp-for="Password" class="form-control"
+                               placeholder="อย่างน้อย 6 ตัวอักษร" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ยืนยันรหัสผ่าน</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-lock-open"></i>
+                        </span>
+                        <input type="password" asp-for="Confirm" class="form-control"
+                               placeholder="พิมพ์รหัสผ่านอีกครั้ง" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-sea w-100 btn-lg">
+                    <i class="fa-solid fa-user-plus me-2"></i>สมัครสมาชิก
+                </button>
+            </form>
+            <hr class="my-3" />
+            <div class="text-center">
+                <span class="text-muted">มีบัญชีแล้ว?</span>
+                <a href="/Login" class="ms-1 fw-semibold text-sea">เข้าสู่ระบบ</a>
+            </div>
+        </div>
+    </div>
+</div>

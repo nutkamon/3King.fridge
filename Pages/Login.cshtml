@@ -1,0 +1,55 @@
+@page
+@model _3King.fridge.Pages.LoginModel
+@{ ViewData["Title"] = "เข้าสู่ระบบ"; }
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="fa-solid fa-snowflake fa-2x mb-2"></i>
+            <h2>เข้าสู่ระบบ</h2>
+            <p class="mb-0 opacity-75">3King Fridge Auction</p>
+        </div>
+        <div class="auth-body">
+            @if (Model.ErrorMsg is not null)
+            {
+                <div class="alert alert-danger py-2">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i>@Model.ErrorMsg
+                </div>
+            }
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">อีเมล</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="email" asp-for="Email" class="form-control"
+                               placeholder="example@email.com" autocomplete="email" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">รหัสผ่าน</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-sea text-white">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" asp-for="Password" class="form-control"
+                               placeholder="รหัสผ่าน" autocomplete="current-password" />
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" asp-for="Remember" class="form-check-input" />
+                    <label asp-for="Remember" class="form-check-label">จดจำฉันไว้</label>
+                </div>
+                <button type="submit" class="btn btn-sea w-100 btn-lg">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>เข้าสู่ระบบ
+                </button>
+            </form>
+            <hr class="my-3" />
+            <div class="text-center">
+                <span class="text-muted">ยังไม่มีบัญชี?</span>
+                <a href="/Register" class="ms-1 fw-semibold text-sea">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </div>
+</div>

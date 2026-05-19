@@ -1,0 +1,95 @@
+@page
+@model _3King.fridge.Pages.Admin.IndexModel
+@{ ViewData["Title"] = "Admin — จัดการรายการ"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+        <i class="fa-solid fa-screwdriver-wrench me-2 text-sea"></i>Admin Panel
+    </h2>
+    <a href="/Admin/Create" class="btn btn-sea">
+        <i class="fa-solid fa-plus me-1"></i>เพิ่มรายการใหม่
+    </a>
+</div>
+
+@* Stats *@
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="admin-stat-card">
+            <i class="fa-solid fa-list fa-lg text-sea mb-1"></i>
+            <div class="admin-stat-num">@Model.Listings.Count</div>
+            <div class="admin-stat-label">รายการทั้งหมด</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="admin-stat-card">
+            <i class="fa-solid fa-circle-play fa-lg text-success mb-1"></i>
+            <div class="admin-stat-num">@Model.Listings.Count(x => x.Status == "active" || x.Status == "ending")</div>
+            <div class="admin-stat-label">กำลังประมูล</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="admin-stat-card">
+            <i class="fa-solid fa-gavel fa-lg text-warning mb-1"></i>
+            <div class="admin-stat-num">@Model.TotalBids</div>
+            <div class="admin-stat-label">บิดทั้งหมด</div>
+        </div>
+    </div>
+</div>
+
+@* Listings table *@
+<div class="table-responsive">
+    <table class="table admin-table align-middle">
+        <thead>
+            <tr>
+                <th style="width:60px">#</th>
+                <th>รายการ</th>
+                <th>ราคาปัจจุบัน</th>
+                <th>บิด</th>
+                <th>สถานะ</th>
+                <th>ปิดประมูล</th>
+                <th style="width:160px">จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Listings)
+            {
+                <tr>
+                    <td class="text-muted">@item.Id</td>
+                    <td>
+                        <div class="fw-semibold">@item.Name</div>
+                        <small class="text-muted">@item.Brand · @item.Type</small>
+                    </td>
+                    <td class="fw-bold text-sea-dark">฿@item.CurrentPrice.ToString("N0")</td>
+                    <td>@item.BidCount</td>
+                    <td>
+                        <span class="badge
+                            @(item.Status == "active"  ? "bg-success" :
+                              item.Status == "ending"  ? "bg-danger"  :
+                              item.Status == "soon"    ? "bg-warning text-dark" : "bg-secondary")">
+                            @(item.Status == "active"  ? "กำลังประมูล" :
+                              item.Status == "ending"  ? "ใกล้ปิด"     :
+                              item.Status == "soon"    ? "เร็วๆ นี้"   : "ปิดแล้ว")
+                        </span>
+                    </td>
+                    <td class="text-muted small">@item.EndAt.ToString("dd/MM/yy HH:mm")</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="/Admin/Edit/@item.Id" class="btn btn-sm btn-outline-primary" title="แก้ไข">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a href="/Auction/@item.Id" class="btn btn-sm btn-outline-secondary" title="ดู" target="_blank">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id"
+                                  onsubmit="return confirm('ลบ @item.Name?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="ลบ">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

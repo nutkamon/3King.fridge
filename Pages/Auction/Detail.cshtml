@@ -1,0 +1,325 @@
+@page "/Auction/{id:int}"
+@model _3King.fridge.Pages.Auction.DetailModel
+@{
+    var item    = Model.Listing!;
+    var isEnded  = item.Status == "ended";
+    var isSoon   = item.Status == "soon";
+    var isEnding = item.Status == "ending";
+    var canBid   = !isEnded && !isSoon;
+    var minBid   = item.CurrentPrice + item.MinIncrement;
+    ViewData["Title"] = item.Name;
+}
+
+@* ─── Back link ───────────────────────────────────────────────────── *@
+<div class="mb-3">
+    <a href="/" class="btn btn-sm btn-outline-secondary">
+        <i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าหลัก
+    </a>
+</div>
+
+@* ─── Alert messages ───────────────────────────────────────────────── *@
+@if (Model.SuccessMessage is not null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-circle-check me-2"></i>@Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>@Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ─── Main content ─────────────────────────────────────────────────── *@
+<div class="row g-4">
+
+    @* ── Left: Image ── *@
+    <div class="col-lg-5">
+        <div class="detail-img-wrap">
+            <img src="@item.ImageUrl"
+                 alt="@item.Name"
+                 class="detail-img"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x450/caf0f8/0077b6?text=No+Image';" />
+            @* Status badge *@
+            <span class="detail-status-badge badge
+                @(isEnded  ? "bg-secondary" :
+                  isSoon   ? "bg-warning text-dark" :
+                  isEnding ? "bg-danger" : "bg-success")">
+                @(isEnded  ? "ปิดแล้ว" :
+                  isSoon   ? "เร็วๆ นี้" :
+                  isEnding ? "ใกล้ปิด!" : "กำลังประมูล")
+            </span>
+            @if (item.BuyNowPrice.HasValue && !isEnded)
+            {
+                <span class="detail-buynow-badge badge bg-warning text-dark">
+                    <i class="fa-solid fa-bolt me-1"></i>ซื้อเลย
+                </span>
+            }
+        </div>
+    </div>
+
+    @* ── Right: Details + Bid form ── *@
+    <div class="col-lg-7">
+        @* Title + meta *@
+        <div class="detail-meta mb-1">
+            <span class="detail-brand">@(string.IsNullOrEmpty(item.Brand) ? "ไม่ระบุยี่ห้อ" : item.Brand)</span>
+            <span class="detail-type">@item.Type</span>
+        </div>
+        <h1 class="detail-title">@item.Name</h1>
+
+        @* Condition *@
+        <div class="detail-condition mb-3">
+            <i class="fa-solid fa-star text-warning me-1"></i>
+            สภาพ: <strong>@item.Condition</strong>
+        </div>
+
+        @* Price block *@
+        <div class="detail-price-card mb-3">
+            <div class="row g-3 text-center">
+                <div class="col-4">
+                    <div class="detail-price-label">ราคาเริ่มต้น</div>
+                    <div class="detail-price-start">฿@item.StartPrice.ToString("N0")</div>
+                </div>
+                <div class="col-4">
+                    <div class="detail-price-label">ราคาปัจจุบัน</div>
+                    <div class="detail-price-current @(isEnding ? "price-hot" : "")">
+                        ฿@item.CurrentPrice.ToString("N0")
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="detail-price-label">บิดทั้งหมด</div>
+                    <div class="detail-bid-count">
+                        <i class="fa-solid fa-gavel me-1"></i>@item.BidCount
+                    </div>
+                </div>
+            </div>
+            @if (item.BuyNowPrice.HasValue)
+            {
+                <div class="text-center mt-2 pt-2" style="border-top: 1px solid var(--sea-100);">
+                    <span class="text-muted small">ราคาซื้อทันที: </span>
+                    <strong class="text-warning fs-5">฿@item.BuyNowPrice.Value.ToString("N0")</strong>
+                </div>
+            }
+        </div>
+
+        @* Countdown *@
+        <div class="detail-countdown-wrap mb-3">
+            <i class="fa-solid fa-stopwatch me-2 text-sea"></i>
+            @if (isEnded)
+            {
+                <span class="text-muted">การประมูลสิ้นสุดแล้ว</span>
+            }
+            else if (isSoon)
+            {
+                <span class="text-warning">กำลังจะเริ่มเร็วๆ นี้</span>
+            }
+            else
+            {
+                <span>เหลือเวลา: </span>
+                <span class="detail-countdown @(isEnding ? "countdown-hot" : "")"
+                      data-end="@item.EndAt.ToString("o")">กำลังนับ...</span>
+            }
+        </div>
+
+        @* Spec table *@
+        @if (item.WidthCm.HasValue || item.HeightCm.HasValue || item.CapacityL.HasValue)
+        {
+            <div class="detail-spec-table mb-3">
+                <div class="detail-spec-title">
+                    <i class="fa-solid fa-ruler-combined me-1"></i>ขนาดและข้อมูลจำเพาะ
+                </div>
+                <div class="row g-2">
+                    @if (item.WidthCm.HasValue)
+                    {
+                        <div class="col-6 col-md-3">
+                            <div class="spec-item">
+                                <div class="spec-label">กว้าง</div>
+                                <div class="spec-value">@item.WidthCm ซม.</div>
+                            </div>
+                        </div>
+                    }
+                    @if (item.HeightCm.HasValue)
+                    {
+                        <div class="col-6 col-md-3">
+                            <div class="spec-item">
+                                <div class="spec-label">สูง</div>
+                                <div class="spec-value">@item.HeightCm ซม.</div>
+                            </div>
+                        </div>
+                    }
+                    @if (item.DepthCm.HasValue)
+                    {
+                        <div class="col-6 col-md-3">
+                            <div class="spec-item">
+                                <div class="spec-label">ลึก</div>
+                                <div class="spec-value">@item.DepthCm ซม.</div>
+                            </div>
+                        </div>
+                    }
+                    @if (item.CapacityL.HasValue)
+                    {
+                        <div class="col-6 col-md-3">
+                            <div class="spec-item">
+                                <div class="spec-label">ความจุ</div>
+                                <div class="spec-value">@item.CapacityL ลิตร</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @* Description *@
+        @if (!string.IsNullOrEmpty(item.Description))
+        {
+            <div class="detail-desc mb-3">
+                <div class="detail-spec-title">
+                    <i class="fa-solid fa-circle-info me-1"></i>รายละเอียด
+                </div>
+                <p class="mb-0">@item.Description</p>
+            </div>
+        }
+
+        @* Bid form *@
+        @if (canBid)
+        {
+            <div class="detail-bid-form">
+                <div class="detail-spec-title mb-2">
+                    <i class="fa-solid fa-gavel me-1"></i>ใส่ราคาบิด
+                </div>
+                <form method="post" asp-page-handler="Bid" asp-route-id="@item.Id">
+                    <div class="input-group input-group-lg mb-2">
+                        <span class="input-group-text bid-baht-sign">฿</span>
+                        <input type="number" name="amount" id="detailBidAmount"
+                               class="form-control" min="@minBid" step="@item.MinIncrement"
+                               value="@minBid" placeholder="@minBid" />
+                        <button type="submit" class="btn btn-bid-confirm">
+                            <i class="fa-solid fa-gavel me-1"></i>ยืนยันบิด
+                        </button>
+                    </div>
+                    <div class="quick-bid-wrap mb-2">
+                        <span class="quick-bid-label">บิดเร็ว:</span>
+                        @foreach (var add in new[] { 500, 1000, 2000, 5000 })
+                        {
+                            <button type="button" class="btn btn-sm btn-quick detail-quick"
+                                    data-add="@add">+@add.ToString("N0")</button>
+                        }
+                    </div>
+                    <small class="text-muted">
+                        บิดขั้นต่ำ ฿@minBid.ToString("N0")
+                        (เพิ่มครั้งละ ฿@item.MinIncrement.ToString("N0"))
+                    </small>
+                </form>
+
+                @if (item.BuyNowPrice.HasValue)
+                {
+                    <form method="post" asp-page-handler="BuyNow" asp-route-id="@item.Id" class="mt-2">
+                        <button type="submit" class="btn btn-buynow w-100"
+                                onclick="return confirm('ยืนยันซื้อทันที ฿@item.BuyNowPrice.Value.ToString("N0")?')">
+                            <i class="fa-solid fa-bolt me-1"></i>ซื้อทันที ฿@item.BuyNowPrice.Value.ToString("N0")
+                        </button>
+                    </form>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-secondary">
+                <i class="fa-solid fa-lock me-2"></i>
+                @(isEnded ? "การประมูลสิ้นสุดแล้ว ไม่สามารถบิดได้" : "ยังไม่ถึงเวลาเปิดประมูล")
+            </div>
+        }
+    </div>
+</div>
+
+@* ─── Bid History ──────────────────────────────────────────────────── *@
+<div class="mt-5">
+    <h4 class="section-title">
+        <i class="fa-solid fa-clock-rotate-left me-2"></i>ประวัติการบิด
+        <span class="badge bg-sea ms-2">@Model.BidHistory.Count</span>
+    </h4>
+
+    @if (!Model.BidHistory.Any())
+    {
+        <div class="empty-state py-3">
+            <i class="fa-solid fa-gavel"></i>
+            <p>ยังไม่มีการบิด — เป็นคนแรกเลย!</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table bid-history-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>ผู้บิด</th>
+                        <th>ราคา</th>
+                        <th>เวลา</th>
+                        <th>สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int rank = 1; }
+                    @foreach (var bid in Model.BidHistory)
+                    {
+                        <tr class="@(bid.IsWinning ? "bid-row-winning" : "")">
+                            <td>@rank</td>
+                            <td>
+                                <i class="fa-solid fa-user-circle me-1 text-sea"></i>
+                                @bid.BidderName
+                            </td>
+                            <td class="fw-bold @(bid.IsWinning ? "text-sea-dark" : "")">
+                                ฿@bid.Amount.ToString("N0")
+                            </td>
+                            <td class="text-muted small">
+                                @bid.PlacedAt.ToString("dd/MM/yyyy HH:mm:ss")
+                            </td>
+                            <td>
+                                @if (bid.IsWinning)
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="fa-solid fa-crown me-1"></i>ชนะ
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">แพ้</span>
+                                }
+                            </td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+/* ─── Countdown ─────────────────────────────────────────────── */
+(function tick() {
+    const el = document.querySelector('.detail-countdown[data-end]');
+    if (!el) return;
+    const diff = new Date(el.dataset.end) - Date.now();
+    if (diff <= 0) { el.textContent = 'หมดเวลา'; return; }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.textContent = `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ชม.`;
+    setTimeout(tick, 1000);
+})();
+
+/* ─── Quick bid ──────────────────────────────────────────────── */
+document.querySelectorAll('.detail-quick').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const inp = document.getElementById('detailBidAmount');
+        inp.value = parseInt(inp.value || inp.min) + parseInt(btn.dataset.add);
+    });
+});
+</script>
+}

@@ -1,0 +1,399 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "ประมูลตู้แช่ — 3King Fridge";
+}
+
+@* ─── Hero Banner ─────────────────────────────────────────────────── *@
+<div class="hero-banner mb-4">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <i class="fa-solid fa-snowflake"></i>
+            ประมูลตู้แช่มือสอง
+        </h1>
+        <p class="hero-sub">คุณภาพเกรด A · ราคาเริ่มต้นสุดคุ้ม · ส่งทั่วไทย</p>
+        <div class="hero-stats d-flex gap-4 justify-content-center mt-3">
+            <div class="hero-stat">
+                <span class="hero-stat-num">@Model.Auctions.Count(a => a.Status == "active")</span>
+                <span class="hero-stat-label">กำลังประมูล</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">@Model.Auctions.Count(a => a.Status == "ending")</span>
+                <span class="hero-stat-label">ใกล้ปิด</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">@Model.Auctions.Sum(a => a.BidCount)</span>
+                <span class="hero-stat-label">บิดทั้งหมด</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ─── Filter & Sort Bar ───────────────────────────────────────────── *@
+<div class="filter-bar mb-4">
+    <div class="row align-items-center g-2">
+        <div class="col-auto">
+            <span class="filter-label"><i class="fa-solid fa-filter me-1"></i>กรอง</span>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group filter-group" role="group">
+                <a href="?filter=&sort=@Model.Sort"
+                   class="btn btn-filter @(string.IsNullOrEmpty(Model.Filter) ? "active" : "")">
+                    ทั้งหมด
+                    <span class="badge-count">@Model.Auctions.Count</span>
+                </a>
+                <a href="?filter=active&sort=@Model.Sort"
+                   class="btn btn-filter @(Model.Filter == "active" ? "active" : "")">
+                    <i class="fa-solid fa-circle-play me-1 text-success"></i>กำลังประมูล
+                </a>
+                <a href="?filter=ending&sort=@Model.Sort"
+                   class="btn btn-filter @(Model.Filter == "ending" ? "active" : "")">
+                    <i class="fa-solid fa-fire me-1 text-danger"></i>ใกล้ปิด
+                </a>
+                <a href="?filter=soon&sort=@Model.Sort"
+                   class="btn btn-filter @(Model.Filter == "soon" ? "active" : "")">
+                    <i class="fa-solid fa-clock me-1 text-warning"></i>เร็วๆ นี้
+                </a>
+                <a href="?filter=ended&sort=@Model.Sort"
+                   class="btn btn-filter @(Model.Filter == "ended" ? "active" : "")">
+                    <i class="fa-solid fa-circle-stop me-1 text-secondary"></i>ปิดแล้ว
+                </a>
+            </div>
+        </div>
+        <div class="col-auto ms-auto">
+            <span class="filter-label"><i class="fa-solid fa-sort me-1"></i>เรียง</span>
+        </div>
+        <div class="col-auto">
+            <select id="sortSelect" class="form-select form-select-sm sort-select"
+                    onchange="applySort(this.value)">
+                <option value=""           selected="@(string.IsNullOrEmpty(Model.Sort))">ค่าเริ่มต้น</option>
+                <option value="ending"     selected="@(Model.Sort == "ending"    )">ใกล้ปิดก่อน</option>
+                <option value="price_asc"  selected="@(Model.Sort == "price_asc" )">ราคา: น้อย → มาก</option>
+                <option value="price_desc" selected="@(Model.Sort == "price_desc")">ราคา: มาก → น้อย</option>
+                <option value="newest"     selected="@(Model.Sort == "newest"    )">ใหม่ล่าสุด</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+@* ─── Auction Grid ────────────────────────────────────────────────── *@
+@if (!Model.Auctions.Any())
+{
+    <div class="empty-state">
+        <i class="fa-solid fa-box-open"></i>
+        <p>ไม่พบรายการประมูลที่ตรงกับเงื่อนไข</p>
+        <a href="/" class="btn btn-primary">ดูทั้งหมด</a>
+    </div>
+}
+else
+{
+    <div class="row g-3 auction-grid">
+        @foreach (var item in Model.Auctions)
+        {
+            var isEnded  = item.Status == "ended";
+            var isEnding = item.Status == "ending";
+            var isSoon   = item.Status == "soon";
+
+            <div class="col-12 col-sm-6 col-lg-3 fade-in">
+                <div class="auction-card @(isEnded ? "card-ended" : "") @(isEnding ? "card-ending" : "")">
+
+                    @* รูปภาพ *@
+                    <div class="auction-img-wrap">
+                        <img src="@item.ImageUrl" alt="@item.Name" class="auction-img" loading="lazy"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x300/caf0f8/0077b6?text=No+Image';" />
+
+                        @* Status Badge *@
+                        @if (isEnding)
+                        {
+                            <span class="status-badge badge-ending">
+                                <i class="fa-solid fa-fire me-1"></i>ใกล้ปิด!
+                            </span>
+                        }
+                        else if (isSoon)
+                        {
+                            <span class="status-badge badge-soon">
+                                <i class="fa-solid fa-clock me-1"></i>เร็วๆ นี้
+                            </span>
+                        }
+                        else if (isEnded)
+                        {
+                            <span class="status-badge badge-ended">
+                                <i class="fa-solid fa-circle-stop me-1"></i>ปิดแล้ว
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-badge badge-active">
+                                <i class="fa-solid fa-circle-play me-1"></i>กำลังประมูล
+                            </span>
+                        }
+
+                        @* Buy Now badge *@
+                        @if (item.BuyNowPrice.HasValue && !isEnded)
+                        {
+                            <span class="buynow-badge">
+                                <i class="fa-solid fa-bolt me-1"></i>ซื้อเลย
+                            </span>
+                        }
+                    </div>
+
+                    @* ข้อมูล *@
+                    <div class="auction-body">
+                        <div class="auction-meta">
+                            <span class="meta-brand">@item.Brand</span>
+                            <span class="meta-type">@item.Type</span>
+                        </div>
+                        <h6 class="auction-name" title="@item.Name">@item.Name</h6>
+                        <div class="auction-condition">
+                            <i class="fa-solid fa-star me-1 text-warning"></i>สภาพ: <strong>@item.Condition</strong>
+                        </div>
+
+                        <hr class="auction-divider" />
+
+                        @* ราคา *@
+                        <div class="price-block">
+                            <div class="price-current-label">ราคาปัจจุบัน</div>
+                            <div class="price-current @(isEnding ? "price-hot" : "")">
+                                ฿@item.CurrentPrice.ToString("N0")
+                            </div>
+                            <div class="price-start">ราคาเริ่มต้น ฿@item.StartPrice.ToString("N0")</div>
+                        </div>
+
+                        @* Bid Count + Countdown *@
+                        <div class="auction-footer-info">
+                            <div class="bid-count">
+                                <i class="fa-solid fa-gavel me-1"></i>
+                                <strong>@item.BidCount</strong> บิด
+                            </div>
+                            <div class="countdown @(isEnding ? "countdown-hot" : "")"
+                                 data-end="@item.EndAt.ToString("o")"
+                                 data-status="@item.Status">
+                                @if (isEnded)
+                                {
+                                    <i class="fa-solid fa-circle-stop me-1"></i><span>ปิดแล้ว</span>
+                                }
+                                else if (isSoon)
+                                {
+                                    <i class="fa-solid fa-hourglass-start me-1"></i><span>เร็วๆ นี้</span>
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-stopwatch me-1"></i><span class="cd-text">กำลังนับ...</span>
+                                }
+                            </div>
+                        </div>
+
+                        @* Buy Now price row *@
+                        @if (item.BuyNowPrice.HasValue && !isEnded)
+                        {
+                            <div class="buynow-row">
+                                <i class="fa-solid fa-bolt me-1 text-warning"></i>
+                                ซื้อเลย: <strong>฿@item.BuyNowPrice.Value.ToString("N0")</strong>
+                            </div>
+                        }
+
+                        @* Buttons *@
+                        <div class="auction-actions mt-2">
+                            @if (isEnded)
+                            {
+                                <button class="btn btn-secondary w-100" disabled>
+                                    <i class="fa-solid fa-circle-stop me-1"></i>การประมูลสิ้นสุด
+                                </button>
+                            }
+                            else if (isSoon)
+                            {
+                                <button class="btn btn-outline-primary w-100" disabled>
+                                    <i class="fa-solid fa-bell me-1"></i>แจ้งเตือนเมื่อเปิด
+                                </button>
+                            }
+                            else
+                            {
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-bid flex-grow-1"
+                                            onclick="openBid(@item.Id, '@item.Name', @item.CurrentPrice)"
+                                            @(isEnded ? "disabled" : "")>
+                                        <i class="fa-solid fa-gavel me-1"></i>Bid
+                                        <span class="bid-btn-price">฿@item.CurrentPrice.ToString("N0")</span>
+                                    </button>
+                                    <a href="/Auction/@item.Id" class="btn btn-detail">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                </div>
+
+                                @if (item.BuyNowPrice.HasValue)
+                                {
+                                    <button class="btn btn-buynow w-100 mt-1"
+                                            onclick="confirmBuyNow(@item.Id, '@item.Name', @item.BuyNowPrice)">
+                                        <i class="fa-solid fa-bolt me-1"></i>ซื้อเลย ฿@item.BuyNowPrice.Value.ToString("N0")
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Modals {
+@* ─── Bid Modal — placed outside flex wrapper via section ─────────── *@
+<div class="modal fade" id="bidModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-gavel me-2"></i>ใส่ราคาบิด
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="bid-item-name-wrap mb-3">
+                    <i class="fa-solid fa-snowflake text-sea me-1"></i>
+                    <span id="bidItemName" class="fw-semibold"></span>
+                </div>
+
+                <div class="bid-stats-row mb-3">
+                    <div class="bid-modal-stat">
+                        <div class="bid-stat-label">ราคาปัจจุบัน</div>
+                        <div class="bid-stat-value text-sea-dark" id="bidCurrentPrice"></div>
+                    </div>
+                    <div class="bid-stat-arrow"><i class="fa-solid fa-arrow-right text-muted"></i></div>
+                    <div class="bid-modal-stat bid-modal-stat--min">
+                        <div class="bid-stat-label">บิดขั้นต่ำ</div>
+                        <div class="bid-stat-value text-danger" id="bidMinPrice"></div>
+                    </div>
+                </div>
+
+                <label class="form-label fw-semibold">ราคาที่ต้องการบิด (บาท)</label>
+                <div class="input-group input-group-lg mb-1">
+                    <span class="input-group-text bid-baht-sign">฿</span>
+                    <input type="number" id="bidAmount" class="form-control"
+                           placeholder="0" step="100" />
+                </div>
+                <div class="quick-bid-wrap mt-2">
+                    <span class="quick-bid-label">บิดเร็ว:</span>
+                    <button class="btn btn-sm btn-quick quick-bid" data-add="500">+500</button>
+                    <button class="btn btn-sm btn-quick quick-bid" data-add="1000">+1,000</button>
+                    <button class="btn btn-sm btn-quick quick-bid" data-add="2000">+2,000</button>
+                    <button class="btn btn-sm btn-quick quick-bid" data-add="5000">+5,000</button>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark me-1"></i>ยกเลิก
+                </button>
+                <button type="button" class="btn btn-bid-confirm" onclick="submitBid()">
+                    <i class="fa-solid fa-gavel me-1"></i>ยืนยันบิด
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+@section Scripts {
+<script>
+/* ─── Countdown ─────────────────────────────────────── */
+function updateCountdowns() {
+    document.querySelectorAll('.countdown[data-end]').forEach(el => {
+        const status = el.dataset.status;
+        if (status === 'ended' || status === 'soon') return;
+
+        const end  = new Date(el.dataset.end);
+        const diff = end - Date.now();
+        const txt  = el.querySelector('.cd-text');
+        if (!txt) return;
+
+        if (diff <= 0) {
+            txt.textContent = 'หมดเวลา';
+            el.closest('.auction-card')?.classList.add('card-ended');
+            return;
+        }
+
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000)  / 60000);
+        const s = Math.floor((diff % 60000)    / 1000);
+
+        txt.textContent = d > 0
+            ? `${d}ว ${h}ชม ${m}น`
+            : h > 0
+                ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ชม`
+                : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    });
+}
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+
+/* ─── Sort ──────────────────────────────────────────── */
+function applySort(val) {
+    const url = new URL(location.href);
+    url.searchParams.set('sort', val);
+    location.href = url.toString();
+}
+
+/* ─── Bid Modal ─────────────────────────────────────── */
+let _bidId = 0, _bidBase = 0;
+const MIN_INCREMENT = 200;
+
+function openBid(id, name, currentPrice) {
+    _bidId   = id;
+    _bidBase = currentPrice;
+    document.getElementById('bidItemName').textContent    = name;
+    document.getElementById('bidCurrentPrice').textContent = '฿' + currentPrice.toLocaleString('th-TH');
+    document.getElementById('bidMinPrice').textContent     = '฿' + (currentPrice + MIN_INCREMENT).toLocaleString('th-TH');
+    document.getElementById('bidAmount').value             = currentPrice + MIN_INCREMENT;
+    new bootstrap.Modal(document.getElementById('bidModal')).show();
+}
+
+document.querySelectorAll('.quick-bid').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const inp = document.getElementById('bidAmount');
+        inp.value = parseInt(inp.value || _bidBase) + parseInt(btn.dataset.add);
+    });
+});
+
+function submitBid() {
+    const amount = parseInt(document.getElementById('bidAmount').value);
+    if (isNaN(amount) || amount < _bidBase + MIN_INCREMENT) {
+        Swal3K.error('ราคาต่ำเกินไป', `ต้องบิดขั้นต่ำ ฿${(_bidBase + MIN_INCREMENT).toLocaleString('th-TH')}`);
+        return;
+    }
+    bootstrap.Modal.getInstance(document.getElementById('bidModal')).hide();
+    Swal3K.confirmDelete(
+        `ยืนยันบิด ฿${amount.toLocaleString('th-TH')}?`,
+        'หากยืนยันแล้ว ราคานี้จะถูกบันทึกทันที'
+    ).then(r => {
+        if (r.isConfirmed) {
+            Swal3K.success('บิดสำเร็จ!', `คุณบิด ฿${amount.toLocaleString('th-TH')} สำหรับรายการ #${_bidId}`);
+        }
+    });
+}
+
+/* ─── Buy Now ───────────────────────────────────────── */
+function confirmBuyNow(id, name, price) {
+    Swal.fire({
+        title: `<i class="fa-solid fa-bolt text-warning me-2"></i>ซื้อเลย?`,
+        html:  `<div class="text-center">
+                    <p class="mb-1 fw-semibold">${name}</p>
+                    <div class="fs-3 fw-bold text-sea" style="color:var(--sea-700)">฿${price.toLocaleString('th-TH')}</div>
+                    <small class="text-muted">การประมูลจะปิดทันทีเมื่อยืนยัน</small>
+                </div>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-bolt me-1"></i>ซื้อเลย',
+        cancelButtonText:  '<i class="fa-solid fa-xmark me-1"></i>ยกเลิก',
+        customClass: {
+            confirmButton: 'btn btn-warning me-2',
+            cancelButton:  'btn btn-secondary'
+        },
+        buttonsStyling: false
+    }).then(r => {
+        if (r.isConfirmed) Swal3K.success('ซื้อสำเร็จ!', `รายการ #${id} เป็นของคุณแล้ว`);
+    });
+}
+</script>
+}
