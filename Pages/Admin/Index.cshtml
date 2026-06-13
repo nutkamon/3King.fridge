@@ -74,7 +74,7 @@
 
 @* Listings table *@
 <div class="table-responsive">
-    <table class="table admin-table align-middle">
+    <table class="table admin-table align-middle" id="adminListingsTable">
         <thead>
             <tr>
                 <th style="width:60px">#</th>
@@ -182,5 +182,14 @@
         }
     });
 })();
+
+    // ── DataTables ──
+    DT3K.init('#adminListingsTable', {
+        order: [[0, 'asc']],
+        columnDefs: [
+            { targets: -1, orderable: false, searchable: false },
+            { targets: 3,  searchable: false }   // บิด — ตัวเลข sort ได้
+        ]
+    });
 </script>
 }

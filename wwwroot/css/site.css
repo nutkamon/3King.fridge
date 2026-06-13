@@ -246,7 +246,7 @@ body {
   color: var(--sea-900);
 }
 .table thead th {
-  background: linear-gradient(135deg, var(--sea-800) 0%, var(--sea-600) 100%);
+  background: var(--sea-600) !important;
   color: var(--white) !important;
   font-weight: 600;
   border: none;
@@ -303,7 +303,7 @@ div.dataTables_wrapper div.dataTables_length select {
 
 table.dataTable thead th,
 table.dataTable thead td {
-  background: linear-gradient(135deg, var(--sea-800) 0%, var(--sea-600) 100%) !important;
+  background: var(--sea-600)!important;
   color: var(--white) !important;
   font-family: 'Kanit', sans-serif;
   font-weight: 600;
@@ -312,7 +312,7 @@ table.dataTable thead td {
 }
 table.dataTable thead th.dt-orderable-asc:hover,
 table.dataTable thead th.dt-orderable-desc:hover {
-  background: linear-gradient(135deg, var(--sea-900) 0%, var(--sea-700) 100%) !important;
+  background: var(--sea-700)!important;
 }
 
 table.dataTable tbody tr { transition: var(--transition); }
@@ -821,7 +821,7 @@ div.dataTables_wrapper div.dataTables_info {
   align-items: center;
   justify-content: center;
   gap: .35rem;
-  flex-direction: column;
+  flex-direction: row;
   line-height: 1.1;
   padding: .45rem .9rem;
   box-shadow: 0 4px 12px rgba(0,119,182,.4);

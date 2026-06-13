@@ -92,12 +92,15 @@ else
     <div class="row g-3 auction-grid">
         @foreach (var item in Model.Auctions)
         {
-            var isEnded  = item.Status == "ended";
-            var isEnding = item.Status == "ending";
-            var isSoon   = item.Status == "soon";
+            var isEnded   = item.Status == "ended";
+            var isEnding  = item.Status == "ending";
+            var isSoon    = item.Status == "soon";
+            var cardClass = (isEnded ? " card-ended" : "") + (isEnding ? " card-ending" : "");
+            var cdClass   = isEnding ? "countdown-hot" : "";
+            var endAtIso  = item.EndAt.ToString("o");
 
             <div class="col-12 col-sm-6 col-lg-3 fade-in">
-                <div class="auction-card @(isEnded ? "card-ended" : "") @(isEnding ? "card-ending" : "")">
+                <div class="auction-card @cardClass">
 
                     @* รูปภาพ *@
                     <div class="auction-img-wrap">
@@ -167,8 +170,8 @@ else
                                 <i class="fa-solid fa-gavel me-1"></i>
                                 <strong>@item.BidCount</strong> บิด
                             </div>
-                            <div class="countdown @(isEnding ? "countdown-hot" : "")"
-                                 data-end="@item.EndAt.ToString("o")"
+                            <div class="countdown @cdClass"
+                                 data-end="@endAtIso"
                                  data-status="@item.Status">
                                 @if (isEnded)
                                 {

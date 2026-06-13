@@ -6,6 +6,10 @@
     <title>@ViewData["Title"]</title>
     <script type="importmap"></script>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="~/images/3k-icon.svg" />
+    <link rel="shortcut icon" type="image/svg+xml" href="~/images/3k-icon.svg" />
+
     <!-- Bootstrap -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
@@ -18,7 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
     <!-- DataTables -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@2.3.8/css/dataTables.dataTables.min.css" />
 
     <!-- SweetAlert2 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
@@ -44,6 +48,11 @@
                         <li class="nav-item">
                             <a class="nav-link fridge-nav-link" asp-area="" asp-page="/Index">
                                 <i class="fa-solid fa-house me-1"></i>หน้าหลัก
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fridge-nav-link" asp-page="/Finance/Index">
+                                <i class="fa-solid fa-wallet me-1"></i>การเงิน
                             </a>
                         </li>
                         @if (User.IsInRole("Admin"))
@@ -120,7 +129,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- DataTables -->
-    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/datatables.net@2.3.8/js/dataTables.min.js"></script>
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>

@@ -252,7 +252,7 @@
     else
     {
         <div class="table-responsive">
-            <table class="table bid-history-table">
+            <table class="table bid-history-table" id="bidHistoryTable">
                 <thead>
                     <tr>
                         <th>#</th>
@@ -321,5 +321,16 @@ document.querySelectorAll('.detail-quick').forEach(btn => {
         inp.value = parseInt(inp.value || inp.min) + parseInt(btn.dataset.add);
     });
 });
+
+/* ─── DataTables ─────────────────────────────────────────── */
+if (document.getElementById('bidHistoryTable')) {
+    DT3K.init('#bidHistoryTable', {
+        order: [[2, 'desc']],    // เรียงตามราคามาก→น้อย
+        pageLength: 10,
+        columnDefs: [
+            { targets: -1, orderable: false, searchable: false }  // สถานะ
+        ]
+    });
+}
 </script>
 }

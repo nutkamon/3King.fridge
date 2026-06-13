@@ -1,0 +1,250 @@
+@page "{id:int}"
+@model _3King.fridge.Pages.Finance.SalePrintModel
+@{
+    Layout = null;
+    var s = Model.Order;
+    int rowNo = 1;
+}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ใบเสร็จ @s.OrderNumber</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --sea-900: #03045e;
+            --sea-800: #023e8a;
+            --sea-700: #0077b6;
+            --sea-600: #0096c7;
+            --sea-500: #00b4d8;
+            --sea-400: #48cae4;
+            --sea-300: #90e0ef;
+            --sea-100: #caf0f8;
+            --sea-50:  #f0fbff;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Kanit', sans-serif;
+            font-size: 13px;
+            color: var(--sea-900);
+            background: #f0fbff;
+        }
+
+        .page-wrapper {
+            max-width: 780px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 32px rgba(3,4,94,.18);
+            overflow: hidden;
+        }
+
+        /* Toolbar (screen only) */
+        .toolbar {
+            background: linear-gradient(135deg, var(--sea-900) 0%, var(--sea-800) 60%, var(--sea-700) 100%);
+            border-bottom: 3px solid var(--sea-500);
+            color: #fff;
+            padding: 11px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-family: 'Kanit', sans-serif;
+        }
+        .toolbar a { color: var(--sea-300); text-decoration: none; font-size: 12px; }
+        .toolbar a:hover { color: #fff; }
+        .btn-print {
+            margin-left: auto;
+            background: linear-gradient(135deg, var(--sea-700) 0%, var(--sea-800) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 22px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+        }
+        .btn-print:hover { background: linear-gradient(135deg, var(--sea-600), var(--sea-700)); }
+
+        /* Document */
+        .doc { padding: 36px 40px; }
+
+        /* Header */
+        .doc-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--sea-600);
+            margin-bottom: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon { font-size: 2.5rem; color: var(--sea-500); }
+        .brand-name { font-family: 'Kanit', sans-serif; font-size: 20px; font-weight: 700; color: var(--sea-800); }
+        .brand-sub  { font-size: 11px; color: #777; margin-top: 2px; }
+        .doc-meta { text-align: right; }
+        .receipt-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .05em; font-family: 'Kanit', sans-serif; }
+        .receipt-num   { font-family: 'Kanit', sans-serif; font-size: 20px; font-weight: 700; color: var(--sea-800); margin: 2px 0; }
+        .receipt-date  { font-size: 12px; color: #555; }
+
+        /* Items Table */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        thead th {
+            background: var(--sea-700) !important;
+            color: #fff;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            padding: 9px 12px;
+            font-size: 12px;
+            border: none;
+        }
+        tbody td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--sea-100);
+            font-family: 'Sarabun', sans-serif;
+            color: var(--sea-900);
+            font-size: 13px;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) td { background: var(--sea-50); }
+        .text-end  { text-align: right; }
+        .text-center { text-align: center; }
+
+        /* Totals */
+        .totals-box {
+            margin-left: auto;
+            width: 280px;
+            border-top: 2px solid var(--sea-200);
+            padding-top: 12px;
+            margin-top: 8px;
+        }
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 13px;
+            color: var(--sea-800);
+        }
+        .totals-row.grand {
+            border-top: 2px solid var(--sea-700);
+            margin-top: 6px;
+            padding-top: 8px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--sea-800);
+        }
+        .totals-row.grand span:last-child { color: var(--sea-700); }
+
+        /* Footer note */
+        .doc-footer {
+            text-align: center;
+            color: #999;
+            font-size: 11px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--sea-200);
+            margin-top: 24px;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        @@media print {
+            body { background: #fff; }
+            .page-wrapper { margin: 0; box-shadow: none; border-radius: 0; }
+            .toolbar { display: none !important; }
+            @@page { margin: 1cm; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <span>&#10052; 3King Fridge</span>
+        <span style="opacity:.5">|</span>
+        <span>ใบเสร็จ @s.OrderNumber</span>
+        <a href="/Finance">&larr; กลับ</a>
+        <button class="btn-print" onclick="window.print()">&#128424; พิมพ์</button>
+    </div>
+
+    <!-- Document -->
+    <div class="doc">
+        <!-- Header -->
+        <div class="doc-header">
+            <div class="brand">
+                <div class="brand-icon">❄</div>
+                <div>
+                    <div class="brand-name">3King Fridge</div>
+                    <div class="brand-sub">ประมูลตู้แช่มือสอง คุณภาพเกรด A</div>
+                </div>
+            </div>
+            <div class="doc-meta">
+                <div class="receipt-label">ใบเสร็จรับเงิน</div>
+                <div class="receipt-num">@s.OrderNumber</div>
+                <div class="receipt-date">@s.Date.ToString("dd/MM/")@(s.Date.Year+543)</div>
+                @if (!string.IsNullOrEmpty(s.Note))
+                {
+                    <div class="receipt-date" style="margin-top:4px;color:#888">@s.Note</div>
+                }
+            </div>
+        </div>
+
+        <!-- Items -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:36px" class="text-center">#</th>
+                    <th>รายละเอียดสินค้า / บริการ</th>
+                    <th style="width:80px" class="text-center">จำนวน</th>
+                    <th style="width:70px" class="text-center">หน่วย</th>
+                    <th style="width:110px" class="text-end">ราคา/หน่วย (฿)</th>
+                    <th style="width:110px" class="text-end">รวม (฿)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in s.Items)
+                {
+                    <tr>
+                        <td class="text-center" style="color:#999">@rowNo</td>
+                        <td>@item.Description</td>
+                        <td class="text-center">@item.Quantity.ToString("0.##")</td>
+                        <td class="text-center">@item.Unit</td>
+                        <td class="text-end">@item.UnitPrice.ToString("#,##0.00")</td>
+                        <td class="text-end" style="font-weight:600">@item.Amount.ToString("#,##0.00")</td>
+                    </tr>
+                    rowNo++;
+                }
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals-box">
+            <div class="totals-row">
+                <span>ยอดรวมสินค้า</span>
+                <span>@s.ItemsTotal.ToString("#,##0.00") ฿</span>
+            </div>
+            @if (s.DeliveryFee > 0)
+            {
+                <div class="totals-row">
+                    <span>ค่าจัดส่ง</span>
+                    <span>@s.DeliveryFee.ToString("#,##0.00") ฿</span>
+                </div>
+            }
+            <div class="totals-row grand">
+                <span>ยอดรวมทั้งสิ้น</span>
+                <span>@s.GrandTotal.ToString("#,##0.00") ฿</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="doc-footer">
+            ขอบคุณที่ใช้บริการ 3King Fridge — ประมูลตู้แช่มือสองคุณภาพดี ส่งทั่วไทย
+        </div>
+    </div>
+</div>
+</body>
+</html>

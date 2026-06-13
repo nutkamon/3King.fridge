@@ -70,31 +70,65 @@ const Swal3K = {
 /* ─── DataTables Default Options ──────────────────────────────── */
 const DT3K = {
     defaults: {
+        // ภาษาไทย (inline — ไม่ต้องโหลดจาก CDN)
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/th.json'
+            decimal:        '',
+            emptyTable:     'ไม่มีข้อมูลในตาราง',
+            info:           'แสดง _START_ ถึง _END_ จาก _TOTAL_ รายการ',
+            infoEmpty:      'แสดง 0 ถึง 0 จาก 0 รายการ',
+            infoFiltered:   '(กรองจากทั้งหมด _MAX_ รายการ)',
+            infoPostFix:    '',
+            thousands:      ',',
+            lengthMenu:     'แสดง _MENU_ รายการ',
+            loadingRecords: 'กำลังโหลด...',
+            processing:     'กำลังประมวลผล...',
+            search:         'ค้นหา:',
+            zeroRecords:    'ไม่พบข้อมูลที่ตรงกัน',
+            paginate: {
+                first:    'หน้าแรก',
+                last:     'หน้าสุดท้าย',
+                next:     'ถัดไป',
+                previous: 'ก่อนหน้า'
+            },
+            aria: {
+                sortAscending:  ': เรียงจากน้อยไปมาก',
+                sortDescending: ': เรียงจากมากไปน้อย'
+            }
         },
-        responsive:    true,
-        pageLength:    10,
-        lengthMenu:    [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'ทั้งหมด']],
-        dom: "<'row mb-2'<'col-sm-6'l><'col-sm-6 d-flex justify-content-end'f>>" +
-             "<'row'<'col-sm-12'tr>>" +
-             "<'row mt-2 align-items-center'<'col-sm-5'i><'col-sm-7 d-flex justify-content-end'p>>",
-        drawCallback: function () {
-            // ทำให้ pagination ใช้ Bootstrap classes
-            $(this.api().table().container())
-                .find('.dataTables_paginate .paginate_button')
-                .addClass('page-link')
-                .parent().addClass('page-item');
-        }
+        // DataTables 2.x: ใช้ layout แทน dom (deprecated)
+        layout: {
+            topStart:    'pageLength',
+            topEnd:      'search',
+            bottomStart: 'info',
+            bottomEnd:   'paging'
+        },
+        responsive:  true,
+        pageLength:  10,
+        lengthMenu:  [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'ทั้งหมด']],
+        autoWidth:   false,
+        // เปิด stateSave ให้จำ search/sort/page ไว้ใน sessionStorage
+        stateSave:   true,
+        stateDuration: 0   // 0 = session only (ล้างเมื่อปิด tab)
     },
 
     /**
      * init DataTable พร้อม option เพิ่มเติม
-     * @param {string|HTMLElement} selector
+     * deep-merges columnDefs arrays แทนการ override
+     * @param {string|jQuery|HTMLElement} selector
      * @param {object} opts
      */
     init(selector, opts = {}) {
-        return $(selector).DataTable({ ...this.defaults, ...opts });
+        const base  = { ...this.defaults };
+        const extra = { ...opts };
+        // deep-merge columnDefs
+        if (base.columnDefs && extra.columnDefs) {
+            extra.columnDefs = [...base.columnDefs, ...extra.columnDefs];
+        }
+        // ถ้า opts มี layout ให้ merge ระดับ key แทน override ทั้งก้อน
+        if (base.layout && extra.layout) {
+            extra.layout = { ...base.layout, ...extra.layout };
+        }
+        return $(selector).DataTable({ ...base, ...extra });
     }
 };
 
